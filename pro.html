@@ -34,6 +34,13 @@
             background-position: center center;
         }
 
+        .pro-showcase-card {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(250, 204, 21, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.28) 0%, transparent 50%),
+                linear-gradient(145deg, #0A291B 0%, #12402C 52%, #19593B 100%);
+        }
+
         .pro-card-header {
             background: linear-gradient(135deg, #0D3321 0%, #1B4D3E 55%, #166534 100%);
         }
@@ -53,11 +60,16 @@
             width: 45%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
             transform: translateX(-120%) skewX(-20deg);
-            transition: none;
         }
         .btn-shine:hover::after {
             animation: float-shine 0.75s ease;
         }
+
+        @keyframes badge-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .float-slow { animation: badge-float 3.2s ease-in-out infinite; }
 
         #qr-canvas {
             transition: transform 0.2s ease;
@@ -113,63 +125,67 @@
 
     <main class="max-w-6xl mx-auto py-10 md:py-12 px-4 lg:px-6 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         
-        <!-- Cột Trái: Thông tin Gói PRO -->
+        <!-- Cột Trái: Khối Mở khóa toàn bộ tính năng PRO + Hướng dẫn -->
         <div class="lg:col-span-7 space-y-7">
-            <div class="bg-white rounded-3xl shadow-sm border border-green-100 p-6 md:p-8 relative overflow-hidden">
-                <!-- Ruy băng khuyến mãi -->
-                <div class="absolute top-6 -right-12 bg-gradient-to-r from-red-600 to-rose-500 text-white font-extrabold text-xs py-1.5 px-12 transform rotate-45 shadow-md tracking-wider">
-                    GIẢM 20%
+            
+            <!-- Thẻ Hero PRO tinh gọn & bắt mắt -->
+            <div class="pro-showcase-card rounded-[28px] shadow-[0_18px_45px_rgba(10,41,27,0.22)] border border-emerald-700/60 p-7 md:p-9 relative overflow-hidden text-white">
+                <!-- Lưới GIS mờ trang trí -->
+                <div class="absolute inset-0 opacity-[0.07] pointer-events-none"
+                     style="background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 28px 28px;">
                 </div>
-                
-                <div class="border-b border-gray-100 pb-4 mb-6 pr-16">
-                    <span class="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full mb-2">
-                        🔓 Full Access
+
+                <!-- Nhãn khuyến mãi góc phải không bị cắt chữ -->
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-emerald-300/30 text-emerald-200 text-xs font-extrabold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse"></span>
+                        FULL ACCESS • TRỌN BỘ PRO
                     </span>
-                    <h2 class="text-2xl font-extrabold text-[#0F3823]">Mở khóa toàn bộ tính năng PRO</h2>
-                    <p class="text-sm text-gray-500 mt-1">Kích hoạt một lần — sử dụng không giới hạn tất cả công cụ chuyên sâu trên ứng dụng.</p>
+                    <span class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-500 to-rose-600 text-white text-xs font-black tracking-wide shadow-lg shadow-red-900/30">
+                        🔥 ƯU ĐÃI GIẢM 20%
+                    </span>
                 </div>
-                
-                <div class="grid sm:grid-cols-2 gap-4">
-                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
-                        <div class="w-11 h-11 shrink-0 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-xl shadow-sm">🛰️</div>
-                        <div>
-                            <h4 class="font-bold text-gray-800 text-sm">Dịch vụ Vệ tinh</h4>
-                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Tải ảnh Sentinel, phân tích mất rừng & cảnh báo cháy.</p>
+
+                <!-- Nội dung trung tâm -->
+                <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-7">
+                    <div class="float-slow w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-[#FACC15] via-amber-400 to-yellow-600 p-0.5 shadow-xl shadow-yellow-500/25">
+                        <div class="w-full h-full rounded-[14px] bg-[#0B2C1D] flex items-center justify-center relative">
+                            <img src="DNAPlugin.png" alt="DNAPlugin PRO" class="w-11 h-11 object-contain">
+                            <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#FACC15] text-[#0F3823] text-xs font-black flex items-center justify-center shadow">🔓</span>
                         </div>
                     </div>
-                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
-                        <div class="w-11 h-11 shrink-0 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl shadow-sm">👥</div>
+
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-black leading-tight tracking-tight text-white">
+                            Mở khóa <span class="text-[#FACC15]">toàn bộ tính năng PRO</span> có trong app
+                        </h2>
+                        <p class="text-sm md:text-base text-emerald-100/85 mt-2 leading-relaxed">
+                            Kích hoạt một lần duy nhất — sử dụng không giới hạn tất cả các chức năng PRO hiện có và các bản nâng cấp mới nhất trên ứng dụng DNAPlugin.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 điểm nổi bật ngắn gọn thay cho danh sách dài -->
+                <div class="relative z-10 grid sm:grid-cols-3 gap-3 pt-5 border-t border-white/15">
+                    <div class="bg-white/[0.08] backdrop-blur-sm border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-yellow-400/20 text-[#FACC15] flex items-center justify-center text-lg shrink-0">👑</span>
                         <div>
-                            <h4 class="font-bold text-gray-800 text-sm">Kết bạn & Định vị</h4>
-                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Xem vị trí đồng đội theo thời gian thực.</p>
+                            <p class="text-xs font-extrabold text-white">Trọn bộ 100%</p>
+                            <p class="text-[11px] text-emerald-200/80">Mọi tính năng PRO</p>
                         </div>
                     </div>
-                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
-                        <div class="w-11 h-11 shrink-0 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl shadow-sm">🗺️</div>
+                    <div class="bg-white/[0.08] backdrop-blur-sm border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-lg shrink-0">⚡</span>
                         <div>
-                            <h4 class="font-bold text-gray-800 text-sm">Bản đồ Offline</h4>
-                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Lưu bản đồ Google Map đi rừng không cần mạng.</p>
+                            <p class="text-xs font-extrabold text-white">Tự động 24/7</p>
+                            <p class="text-[11px] text-emerald-200/80">Mở khóa sau 1–2 phút</p>
                         </div>
                     </div>
-                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
-                        <div class="w-11 h-11 shrink-0 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl shadow-sm">✏️</div>
+                    <div class="bg-white/[0.08] backdrop-blur-sm border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center text-lg shrink-0">🚀</span>
                         <div>
-                            <h4 class="font-bold text-gray-800 text-sm">Tạo Vùng, Tuyến, 3D Edit Data</h4>
-                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Vẽ Polygon, Tracklog, dựng video 3D, lưu dữ liệu đo đạc và tùy chỉnh dữ liệu nâng cao.</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
-                        <div class="w-11 h-11 shrink-0 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center text-xl shadow-sm">📂</div>
-                        <div>
-                            <h4 class="font-bold text-gray-800 text-sm">Dữ liệu nâng cao</h4>
-                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Đọc định dạng bản đồ chuyên ngành.</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
-                        <div class="w-11 h-11 shrink-0 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl shadow-sm">🖼️</div>
-                        <div>
-                            <h4 class="font-bold text-gray-800 text-sm">Lớp phủ Hình ảnh</h4>
-                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Nạp ảnh viễn thám Tif/Png/Jpg/Kmz/Mbt vào bản đồ.</p>
+                            <p class="text-xs font-extrabold text-white">Cập nhật mới</p>
+                            <p class="text-[11px] text-emerald-200/80">Hỗ trợ đồng hành</p>
                         </div>
                     </div>
                 </div>
@@ -212,7 +228,6 @@
                 
                 <!-- Header Khung Kích Hoạt -->
                 <div class="pro-card-header px-6 pt-7 pb-8 text-center text-white relative overflow-hidden">
-                    <!-- Họa tiết vòng sáng nền -->
                     <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
                     <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-yellow-400/10 blur-2xl pointer-events-none"></div>
 
@@ -234,7 +249,7 @@
 
                         <div class="mt-3.5">
                             <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-950/50 px-4 py-1.5 rounded-full border border-emerald-400/30 shadow-inner">
-                                ✨ Mở khóa toàn bộ tính năng PRO
+                                ✨ Mở khóa toàn bộ tính năng PRO có trong app
                             </span>
                         </div>
                     </div>
@@ -407,7 +422,7 @@
             const DISCOUNT_AMOUNT = 530000;
 
             // =========================================================================
-            // BỘ 8 MẪU QR NGHỆ THUẬT NGẪU NHIÊN (TƯƠNG TỰ StylizedQRFrame TRONG PYTHON)
+            // BỘ 8 MẪU QR NGHỆ THUẬT NGẪU NHIÊN (ĐỒNG BỘ TỪ FILE PYTHON)
             // =========================================================================
             const QR_TEMPLATES = [
                 { id: "forest_wreath", name: "Vòng Lá Rừng",       c1: "#14532D", c2: "#0F766E" },
@@ -463,6 +478,7 @@
             let rawQrImage = null;
             let isQrOnlyMode = true;
             let logoImage = null;
+            let qrLoadSeq = 0;
 
             // Tải sẵn logo DNAPlugin.png để chèn ở tâm mã QR
             (function preloadLogo() {
@@ -474,7 +490,7 @@
                 img.src = "DNAPlugin.png";
             })();
 
-            // --- CÁC HÀM VẼ HỌA TIẾT VECTOR TRÊN CANVAS (TỶ LỆ GỐC 244 x 218, SCALE 2X RETINA) ---
+            // --- CÁC HÀM VẼ HỌA TIẾT VECTOR TRÊN CANVAS (244x218 @2x) ---
             function roundRectPath(ctx, x, y, w, h, r) {
                 const radius = Math.min(r, w / 2, h / 2);
                 ctx.beginPath();
@@ -586,10 +602,9 @@
                 octx.drawImage(img, 0, 0, w, h);
 
                 if (isQrOnlyMode) {
-                    // Chế độ hòa trộn Screen: giữ nguyên nền trắng 100%, nhuộm màu chấm đen thành gradient chủ đạo
+                    // Hòa trộn Screen: giữ nền trắng 100%, nhuộm màu chấm đen thành gradient chủ đạo
                     octx.globalCompositeOperation = "screen";
                     const grad = octx.createLinearGradient(0, 0, w, h);
-                    grad.addColorAt ? null : null;
                     grad.addColorStop(0, tpl.c1);
                     grad.addColorStop(1, tpl.c2);
                     octx.fillStyle = grad;
@@ -641,7 +656,7 @@
                 qrStyleLabel.textContent = `Mẫu: ${tpl.name}`;
 
                 const W = 244, H = 218;
-                const scale = 2; // Độ phân giải 2x sắc nét
+                const scale = 2;
                 qrCanvas.width = W * scale;
                 qrCanvas.height = H * scale;
 
@@ -903,11 +918,14 @@
             qrCanvas.addEventListener('click', randomizeQrStyle);
             btnShuffleQr.addEventListener('click', randomizeQrStyle);
 
-            // Tải ảnh QR từ VietQR (ưu tiên qr_only.png để tô màu & chèn logo tâm chuẩn nhất)
+            // Tải ảnh QR 3 tầng: khắc phục hoàn toàn lỗi chặn CORS của VietQR
             function loadVietQrImage(encodedInfo, encodedName) {
                 const primaryUrl = `https://img.vietqr.io/image/${BANK_ID}-${ACC_NO}-qr_only.png?amount=${activeAmount}&addInfo=${encodedInfo}&accountName=${encodedName}`;
                 const fallbackUrl = `https://img.vietqr.io/image/${BANK_ID}-${ACC_NO}-compact2.png?amount=${activeAmount}&addInfo=${encodedInfo}&accountName=${encodedName}`;
                 currentQrUrl = fallbackUrl;
+
+                qrLoadSeq += 1;
+                const reqId = qrLoadSeq;
 
                 loadingQr.classList.remove('hidden');
                 loadingQr.innerHTML = `
@@ -915,29 +933,38 @@
                     <span class="text-xs font-bold text-emerald-700 mt-2">Đang tạo mã QR...</span>
                 `;
 
-                const img = new Image();
-                img.crossOrigin = "anonymous";
-                img.onload = () => {
-                    rawQrImage = img;
-                    isQrOnlyMode = true;
-                    loadingQr.classList.add('hidden');
-                    renderStylizedQR();
-                };
-                img.onerror = () => {
-                    const fallbackImg = new Image();
-                    fallbackImg.crossOrigin = "anonymous";
-                    fallbackImg.onload = () => {
-                        rawQrImage = fallbackImg;
-                        isQrOnlyMode = false;
+                const attempts = [
+                    { url: primaryUrl, isOnly: true,  cors: true  },
+                    { url: primaryUrl, isOnly: true,  cors: false },
+                    { url: fallbackUrl, isOnly: false, cors: false }
+                ];
+
+                function tryStep(index) {
+                    if (reqId !== qrLoadSeq) return;
+                    if (index >= attempts.length) {
+                        loadingQr.innerHTML = '<span class="text-red-500 text-xs font-bold px-3">Không tải được mã QR. Vui lòng kiểm tra kết nối mạng!</span>';
+                        return;
+                    }
+
+                    const step = attempts[index];
+                    const img = new Image();
+                    if (step.cors) img.crossOrigin = "anonymous";
+
+                    img.onload = () => {
+                        if (reqId !== qrLoadSeq) return;
+                        rawQrImage = img;
+                        isQrOnlyMode = step.isOnly;
                         loadingQr.classList.add('hidden');
                         renderStylizedQR();
                     };
-                    fallbackImg.onerror = () => {
-                        loadingQr.innerHTML = '<span class="text-red-500 text-xs font-bold px-3">Lỗi tải mã QR. Vui lòng kiểm tra mạng!</span>';
+                    img.onerror = () => {
+                        if (reqId !== qrLoadSeq) return;
+                        tryStep(index + 1);
                     };
-                    fallbackImg.src = fallbackUrl;
-                };
-                img.src = primaryUrl;
+                    img.src = step.url;
+                }
+
+                tryStep(0);
             }
 
             // Sao chép nhanh STK & Nội dung CK
@@ -1102,7 +1129,7 @@
                 stepInput.classList.remove('hidden-step');
             });
 
-            // 3. Nút Tải Ảnh QR (Ưu tiên xuất thẳng tấm thẻ QR nghệ thuật từ Canvas)
+            // 3. Nút Tải Ảnh QR (Ưu tiên tải thẻ nghệ thuật, tự động dự phòng nếu bị chặn CORS)
             btnDownload.addEventListener('click', async () => {
                 const originalText = btnDownload.innerHTML;
                 btnDownload.innerHTML = "ĐANG TẢI...";
@@ -1118,9 +1145,9 @@
                     a.click();
                     a.remove();
                 } catch (canvasErr) {
-                    // Fallback nếu chạy file:// local khiến Canvas bị chặn CORS
                     try {
                         const response = await fetch(currentQrUrl);
+                        if (!response.ok) throw new Error("Fetch failed");
                         const blob = await response.blob();
                         const url = window.URL.createObjectURL(blob);
                         const a = document.createElement('a');
@@ -1132,7 +1159,7 @@
                         a.remove();
                         window.URL.revokeObjectURL(url);
                     } catch (error) {
-                        alert("Trình duyệt chặn tải ảnh trực tiếp. Vui lòng nhấn giữ hoặc chuột phải vào mã QR để lưu.");
+                        window.open(currentQrUrl, "_blank");
                     }
                 } finally {
                     btnDownload.innerHTML = originalText;
