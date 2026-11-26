@@ -16,7 +16,7 @@
     <link rel="icon" type="image/png" href="DNAPlugin.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; scroll-behavior: smooth; background-color: #F8FAFC; }
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; scroll-behavior: smooth; background-color: #F4F7F5; }
         
         @keyframes pulse-glow {
             0%, 100% { box-shadow: 0 0 8px rgba(52, 211, 153, 0.4); }
@@ -27,11 +27,46 @@
         .gis-background {
             background-color: #081b12;
             background-image: 
-                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.16) 0%, transparent 60%),
                 linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
             background-size: 100% 100%, 40px 40px, 40px 40px;
             background-position: center center;
+        }
+
+        .pro-card-header {
+            background: linear-gradient(135deg, #0D3321 0%, #1B4D3E 55%, #166534 100%);
+        }
+
+        @keyframes float-shine {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 45%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: translateX(-120%) skewX(-20deg);
+            transition: none;
+        }
+        .btn-shine:hover::after {
+            animation: float-shine 0.75s ease;
+        }
+
+        #qr-canvas {
+            transition: transform 0.2s ease;
+        }
+        #qr-canvas:hover {
+            transform: scale(1.03);
+        }
+        #qr-canvas:active {
+            transform: scale(0.98);
         }
 
         /* Ẩn các class hỗ trợ JS */
@@ -41,7 +76,7 @@
 <body class="text-gray-800">
 
     <!-- Thanh Menu -->
-    <nav class="bg-[#E2F1E8] py-4 px-4 lg:px-6 shadow-sm sticky top-0 z-50">
+    <nav class="bg-[#E2F1E8]/95 backdrop-blur-md py-4 px-4 lg:px-6 shadow-sm sticky top-0 z-50 border-b border-green-200/70">
         <div class="max-w-[1400px] mx-auto flex flex-wrap justify-between items-center gap-4">
             <a href="index.html" class="flex items-center gap-3">
                 <img src="DNAPlugin.png" alt="DNAPlugin Logo" class="w-11 h-11 object-contain rounded-full border-2 border-green-400 logo-glow bg-white p-0.5 shrink-0">
@@ -62,209 +97,293 @@
     </nav>
 
     <!-- Banner -->
-    <header class="gis-background py-16 text-center border-b border-green-900">
+    <header class="gis-background py-14 md:py-16 text-center border-b border-green-900">
         <div class="max-w-4xl mx-auto px-6">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-green-900/70 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-4">
+                ⚡ Kích hoạt tự động 24/7
+            </span>
             <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4 drop-shadow-md">
                 Nâng cấp <span class="text-[#FACC15]">Phiên Bản PRO</span>
             </h1>
-            <p class="text-lg text-green-100 max-w-2xl mx-auto">
+            <p class="text-base md:text-lg text-green-100/90 max-w-2xl mx-auto leading-relaxed">
                 Mở khóa toàn bộ sức mạnh của DNAPlugin.<br>Đầu tư một lần, tối ưu hiệu suất công việc mãi mãi.
             </p>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto py-12 px-4 lg:px-6 grid lg:grid-cols-12 gap-10">
+    <main class="max-w-6xl mx-auto py-10 md:py-12 px-4 lg:px-6 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         
         <!-- Cột Trái: Thông tin Gói PRO -->
-        <div class="lg:col-span-7 space-y-8">
-            <div class="bg-white rounded-2xl shadow-sm border border-green-100 p-8 relative overflow-hidden">
+        <div class="lg:col-span-7 space-y-7">
+            <div class="bg-white rounded-3xl shadow-sm border border-green-100 p-6 md:p-8 relative overflow-hidden">
                 <!-- Ruy băng khuyến mãi -->
-                <div class="absolute top-6 -right-12 bg-red-500 text-white font-bold text-xs py-1 px-12 transform rotate-45 shadow-md">
+                <div class="absolute top-6 -right-12 bg-gradient-to-r from-red-600 to-rose-500 text-white font-extrabold text-xs py-1.5 px-12 transform rotate-45 shadow-md tracking-wider">
                     GIẢM 20%
                 </div>
                 
-                <h2 class="text-2xl font-bold text-[#0F3823] mb-6 border-b-2 border-gray-100 pb-3">Đặc quyền Tài khoản PRO</h2>
+                <div class="border-b border-gray-100 pb-4 mb-6 pr-16">
+                    <span class="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full mb-2">
+                        🔓 Full Access
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-[#0F3823]">Mở khóa toàn bộ tính năng PRO</h2>
+                    <p class="text-sm text-gray-500 mt-1">Kích hoạt một lần — sử dụng không giới hạn tất cả công cụ chuyên sâu trên ứng dụng.</p>
+                </div>
                 
-                <div class="grid sm:grid-cols-2 gap-6">
-                    <div class="flex gap-3">
-                        <div class="w-10 h-10 shrink-0 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center text-xl">🛰️</div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
+                        <div class="w-11 h-11 shrink-0 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-xl shadow-sm">🛰️</div>
                         <div>
                             <h4 class="font-bold text-gray-800 text-sm">Dịch vụ Vệ tinh</h4>
-                            <p class="text-xs text-gray-500 mt-1">Tải ảnh Sentinel, phân tích mất rừng & cảnh báo cháy.</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Tải ảnh Sentinel, phân tích mất rừng & cảnh báo cháy.</p>
                         </div>
                     </div>
-                    <div class="flex gap-3">
-                        <div class="w-10 h-10 shrink-0 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-xl">👥</div>
+                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
+                        <div class="w-11 h-11 shrink-0 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl shadow-sm">👥</div>
                         <div>
                             <h4 class="font-bold text-gray-800 text-sm">Kết bạn & Định vị</h4>
-                            <p class="text-xs text-gray-500 mt-1">Xem vị trí đồng đội theo thời gian thực.</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Xem vị trí đồng đội theo thời gian thực.</p>
                         </div>
                     </div>
-                    <div class="flex gap-3">
-                        <div class="w-10 h-10 shrink-0 bg-green-100 text-green-600 rounded-lg flex items-center justify-center text-xl">🗺️</div>
+                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
+                        <div class="w-11 h-11 shrink-0 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl shadow-sm">🗺️</div>
                         <div>
                             <h4 class="font-bold text-gray-800 text-sm">Bản đồ Offline</h4>
-                            <p class="text-xs text-gray-500 mt-1">Lưu bản đồ Google Map đi rừng không cần mạng.</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Lưu bản đồ Google Map đi rừng không cần mạng.</p>
                         </div>
                     </div>
-                    <div class="flex gap-3">
-                        <div class="w-10 h-10 shrink-0 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-xl">✏️</div>
+                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
+                        <div class="w-11 h-11 shrink-0 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl shadow-sm">✏️</div>
                         <div>
                             <h4 class="font-bold text-gray-800 text-sm">Tạo Vùng, Tuyến, 3D Edit Data</h4>
-                            <p class="text-xs text-gray-500 mt-1">Vẽ Polygon, Tracklog, dựng video 3D, lưu dữ liệu đo đạc và tùy chỉnh dữ liệu nâng cao.</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Vẽ Polygon, Tracklog, dựng video 3D, lưu dữ liệu đo đạc và tùy chỉnh dữ liệu nâng cao.</p>
                         </div>
                     </div>
-                    <div class="flex gap-3">
-                        <div class="w-10 h-10 shrink-0 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center text-xl">📂</div>
+                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
+                        <div class="w-11 h-11 shrink-0 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center text-xl shadow-sm">📂</div>
                         <div>
                             <h4 class="font-bold text-gray-800 text-sm">Dữ liệu nâng cao</h4>
-                            <p class="text-xs text-gray-500 mt-1">Đọc định dạng bản đồ chuyên ngành.</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Đọc định dạng bản đồ chuyên ngành.</p>
                         </div>
                     </div>
-                    <div class="flex gap-3">
-                        <div class="w-10 h-10 shrink-0 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center text-xl">🖼️</div>
+                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50/70 hover:bg-green-50/60 border border-transparent hover:border-green-200/80 transition-all">
+                        <div class="w-11 h-11 shrink-0 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl shadow-sm">🖼️</div>
                         <div>
                             <h4 class="font-bold text-gray-800 text-sm">Lớp phủ Hình ảnh</h4>
-                            <p class="text-xs text-gray-500 mt-1">Nạp ảnh viễn thám Tif/Png/Jpg/Kmz/Mbt vào bản đồ.</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-relaxed">Nạp ảnh viễn thám Tif/Png/Jpg/Kmz/Mbt vào bản đồ.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Box Hướng dẫn -->
-            <div class="bg-[#FFF8E1] rounded-2xl shadow-sm border border-[#FDEBD0] p-6 md:p-8">
-                <h3 class="text-xl font-bold text-[#D35400] mb-4">Hướng dẫn kích hoạt</h3>
+            <div class="bg-gradient-to-br from-[#FFFBEB] to-[#FEF3C7]/60 rounded-3xl shadow-sm border border-amber-200/80 p-6 md:p-8">
+                <h3 class="text-xl font-extrabold text-[#B45309] mb-5 flex items-center gap-2">
+                    <span>📌</span> Hướng dẫn kích hoạt nhanh
+                </h3>
                 <ul class="space-y-4">
                     <li class="flex gap-4">
-                        <div class="w-8 h-8 shrink-0 bg-white rounded-full flex items-center justify-center font-bold text-[#D35400] shadow-sm">1</div>
+                        <div class="w-8 h-8 shrink-0 bg-white rounded-full flex items-center justify-center font-extrabold text-[#D97706] shadow-sm border border-amber-200">1</div>
                         <div>
                             <p class="font-bold text-gray-800">Lấy Mã Thiết Bị (Device ID)</p>
-                            <p class="text-sm text-gray-600">Mở ứng dụng DNAPlugin > Bấm vào chức năng PRO bất kỳ > Chép Mã thiết bị để nhập vào ô bên cạnh.</p>
+                            <p class="text-sm text-gray-600 mt-0.5">Mở ứng dụng DNAPlugin &gt; Bấm vào chức năng PRO bất kỳ &gt; Chép Mã thiết bị để nhập vào khung kích hoạt bên cạnh.</p>
                         </div>
                     </li>
                     <li class="flex gap-4">
-                        <div class="w-8 h-8 shrink-0 bg-white rounded-full flex items-center justify-center font-bold text-[#D35400] shadow-sm">2</div>
+                        <div class="w-8 h-8 shrink-0 bg-white rounded-full flex items-center justify-center font-extrabold text-[#D97706] shadow-sm border border-amber-200">2</div>
                         <div>
                             <p class="font-bold text-gray-800">Quét mã Thanh toán</p>
-                            <p class="text-sm text-gray-600">Hệ thống sẽ tự động tạo mã QR có sẵn số tiền và mã thiết bị của bạn. Chỉ cần mở App Ngân hàng quét và chuyển khoản.</p>
+                            <p class="text-sm text-gray-600 mt-0.5">Hệ thống tự động tạo mã VietQR nghệ thuật có sẵn số tiền và mã thiết bị của bạn. Chỉ cần mở App Ngân hàng quét và chuyển khoản.</p>
                         </div>
                     </li>
                     <li class="flex gap-4">
-                        <div class="w-8 h-8 shrink-0 bg-white rounded-full flex items-center justify-center font-bold text-[#D35400] shadow-sm">3</div>
+                        <div class="w-8 h-8 shrink-0 bg-white rounded-full flex items-center justify-center font-extrabold text-[#D97706] shadow-sm border border-amber-200">3</div>
                         <div>
                             <p class="font-bold text-gray-800">Hoàn tất Kích hoạt</p>
-                            <p class="text-sm text-gray-600">Bấm nút "Kiểm tra kích hoạt" hoặc mở App trên điện thoại chọn "Kiểm tra" để cấp quyền PRO tự động.</p>
+                            <p class="text-sm text-gray-600 mt-0.5">Bấm nút "Đã thanh toán - Kiểm tra" hoặc mở App trên điện thoại chọn "Kiểm tra" để cấp quyền PRO tự động.</p>
                         </div>
                     </li>
                 </ul>
             </div>
         </div>
 
-        <!-- Cột Phải: Form Thanh toán & Xử lý Động -->
+        <!-- Cột Phải: Khung Kích Hoạt & Thanh Toán -->
         <div class="lg:col-span-5">
-            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden sticky top-24">
-                <div class="bg-[#1B4D3E] p-6 text-center text-white relative">
-                    <h3 id="header-price-text" class="text-2xl font-black text-[#FACC15]">552.000 VNĐ</h3>
-                    <p id="header-old-price" class="text-sm text-green-200 mt-1 line-through">Gốc: 690.000 VNĐ</p>
-                    <div id="discount-badge" class="hidden mt-2">
-                        <span class="bg-yellow-400 text-[#0F3823] text-xs font-extrabold px-3 py-1 rounded-full shadow">
-                            🎁 Đã giảm 22.000đ (Áp dụng mã giới thiệu)
+            <div class="bg-white rounded-[28px] shadow-[0_20px_50px_rgba(15,56,35,0.12)] border border-emerald-100 overflow-hidden sticky top-24">
+                
+                <!-- Header Khung Kích Hoạt -->
+                <div class="pro-card-header px-6 pt-7 pb-8 text-center text-white relative overflow-hidden">
+                    <!-- Họa tiết vòng sáng nền -->
+                    <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-yellow-400/10 blur-2xl pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-200 bg-white/10 px-3 py-1 rounded-full border border-white/15 mb-3">
+                            👑 Gói DNAPlugin PRO
                         </span>
+
+                        <div class="flex items-baseline justify-center gap-1.5">
+                            <h3 id="header-price-text" class="text-3xl md:text-4xl font-black text-[#FACC15] tracking-tight drop-shadow">552.000 VNĐ</h3>
+                        </div>
+                        <p id="header-old-price" class="text-xs md:text-sm text-emerald-200/80 mt-1 line-through">Gốc: 690.000 VNĐ</p>
+
+                        <div id="discount-badge" class="hidden mt-2.5">
+                            <span class="inline-flex items-center gap-1 bg-yellow-400 text-[#0F3823] text-xs font-extrabold px-3.5 py-1 rounded-full shadow-md">
+                                🎁 Đã giảm 22.000đ (Áp dụng mã giới thiệu)
+                            </span>
+                        </div>
+
+                        <div class="mt-3.5">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-950/50 px-4 py-1.5 rounded-full border border-emerald-400/30 shadow-inner">
+                                ✨ Mở khóa toàn bộ tính năng PRO
+                            </span>
+                        </div>
                     </div>
-                    <p class="text-xs font-bold text-white mt-3 bg-green-700/50 inline-block px-4 py-1.5 rounded-full border border-green-600/50 shadow-sm">✨ Mở khóa toàn bộ tính năng có trong app</p>
-                    <div class="absolute bottom-[-15px] left-1/2 transform -translate-x-1/2 w-8 h-8 bg-[#1B4D3E] rotate-45"></div>
                 </div>
                 
-                <div class="p-8 pt-10 text-center min-h-[400px]">
+                <!-- Nội dung Form -->
+                <div class="p-6 md:p-7 text-center min-h-[420px]">
                     
                     <!-- BƯỚC 1: NHẬP THÔNG TIN -->
                     <div id="step-input-data" class="space-y-4">
-                        <p class="font-bold text-[#1B4D3E] text-lg uppercase tracking-wider mb-2">Nhập Thông Tin Kích Hoạt</p>
+                        <div class="flex items-center justify-center gap-2 mb-1">
+                            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-emerald-200"></span>
+                            <p class="font-extrabold text-[#1B4D3E] text-sm uppercase tracking-wider">Thông Tin Kích Hoạt</p>
+                            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-emerald-200"></span>
+                        </div>
                         
                         <div class="text-left">
-                            <label class="block text-sm font-bold text-gray-700 mb-1">Mã thiết bị của bạn <span class="text-red-500">*</span></label>
-                            <input type="text" id="input-device-id" placeholder="Gồm 8 ký tự (VD: A1B2C3D4)" maxlength="8" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none uppercase font-mono tracking-widest transition-all">
-                            <p id="error-msg" class="text-red-500 text-xs mt-1 hidden">Vui lòng nhập Mã thiết bị hợp lệ (8 ký tự)!</p>
+                            <label class="block text-xs font-extrabold text-gray-700 uppercase tracking-wide mb-1.5">
+                                Mã thiết bị của bạn <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                </span>
+                                <input type="text" id="input-device-id" placeholder="Gồm 8 ký tự (VD: A1B2C3D4)" maxlength="8"
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none uppercase font-mono font-bold text-gray-800 tracking-widest transition-all">
+                            </div>
+                            <p id="error-msg" class="text-red-500 text-xs font-semibold mt-1.5 hidden">⚠️ Vui lòng nhập Mã thiết bị hợp lệ (đúng 8 ký tự chữ hoặc số)!</p>
                         </div>
 
                         <div class="text-left">
-                            <label class="block text-sm font-bold text-gray-700 mb-1">Họ và Tên <span class="text-gray-400 font-normal">(Tùy chọn)</span></label>
-                            <input type="text" id="input-user-name" placeholder="Để hệ thống lưu hồ sơ hỗ trợ..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all">
+                            <label class="block text-xs font-extrabold text-gray-700 uppercase tracking-wide mb-1.5">
+                                Họ và Tên <span class="text-gray-400 font-normal normal-case">(Tùy chọn)</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                                </span>
+                                <input type="text" id="input-user-name" placeholder="Để hệ thống lưu hồ sơ hỗ trợ..."
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border-2 border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none transition-all text-sm">
+                            </div>
                         </div>
 
-                        <!-- Ô NHẬP MÃ GIỚI THIỆU (ÁP DỤNG CHO MỌI THIẾT BỊ TRÊN HỆ THỐNG) -->
-                        <div class="text-left bg-green-50/70 p-3.5 rounded-xl border border-green-200">
-                            <label class="block text-xs font-extrabold text-[#1B4D3E] mb-1.5">
-                                🎁 Mã giới thiệu nhận ưu đãi <span class="text-gray-500 font-normal">(Mã thiết bị của người giới thiệu)</span>
+                        <!-- Ô NHẬP MÃ GIỚI THIỆU -->
+                        <div class="text-left bg-gradient-to-br from-emerald-50/90 to-green-50/60 p-4 rounded-2xl border border-emerald-200/90">
+                            <label class="block text-xs font-extrabold text-[#1B4D3E] mb-2">
+                                🎁 Mã giới thiệu nhận ưu đãi <span class="text-gray-500 font-normal">(Giảm ngay 22.000đ)</span>
                             </label>
                             <div class="flex gap-2">
-                                <input type="text" id="input-ref-code" placeholder="Nhập mã ID 8 ký tự..." maxlength="8" class="flex-1 px-3 py-2.5 rounded-lg border border-gray-300 focus:border-green-600 outline-none uppercase font-mono tracking-wider text-sm bg-white">
-                                <button type="button" id="btn-apply-ref" class="bg-[#1B4D3E] hover:bg-green-800 text-white font-bold px-4 py-2.5 rounded-lg text-xs shrink-0 transition-all">
+                                <input type="text" id="input-ref-code" placeholder="Nhập mã ID 8 ký tự..." maxlength="8"
+                                    class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-emerald-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none uppercase font-mono font-bold tracking-wider text-sm bg-white">
+                                <button type="button" id="btn-apply-ref"
+                                    class="bg-[#1B4D3E] hover:bg-emerald-800 active:scale-95 text-white font-bold px-4 py-2.5 rounded-xl text-xs shrink-0 transition-all shadow-sm">
                                     ÁP DỤNG
                                 </button>
                             </div>
-                            <p id="ref-status-msg" class="text-xs mt-1.5 hidden font-semibold"></p>
+                            <p id="ref-status-msg" class="text-xs mt-2 hidden font-semibold"></p>
                         </div>
 
-                        <button id="btn-generate-qr" class="w-full bg-[#FACC15] hover:bg-yellow-500 text-[#0F3823] font-extrabold py-3.5 rounded-xl shadow-md transition-all mt-4">
-                            TIẾP TỤC & KÍCH HOẠT
+                        <button id="btn-generate-qr"
+                            class="btn-shine w-full bg-gradient-to-r from-[#FACC15] to-[#EAB308] hover:from-[#FDE047] hover:to-[#FACC15] text-[#0F3823] font-black text-sm tracking-wide py-4 rounded-2xl shadow-lg shadow-yellow-500/25 hover:shadow-yellow-500/40 transform hover:-translate-y-0.5 active:translate-y-0 transition-all mt-2 flex items-center justify-center gap-2">
+                            <span>TIẾP TỤC &amp; TẠO MÃ QR</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
                         </button>
+
+                        <p class="text-[11px] text-gray-400 pt-1">
+                            🔒 Bảo mật thanh toán VietQR • Kích hoạt tự động sau 1–2 phút
+                        </p>
                     </div>
 
-                    <!-- BƯỚC 2: HIỂN THỊ MÃ QR & KIỂM TRA -->
+                    <!-- BƯỚC 2: HIỂN THỊ MÃ QR NGHỆ THUẬT & KIỂM TRA -->
                     <div id="step-show-qr" class="hidden-step space-y-4">
-                        <div class="bg-[#FFF8E1] text-[#D35400] text-sm font-bold py-2 px-4 rounded-lg mb-2">
-                            Mã thiết bị: <span id="display-hwid" class="font-black text-xl tracking-widest ml-1"></span>
+                        <div class="inline-flex items-center gap-2 bg-amber-50 border border-amber-200/90 text-[#B45309] text-xs font-bold py-1.5 px-4 rounded-full">
+                            <span>Mã thiết bị:</span>
+                            <span id="display-hwid" class="font-mono font-black text-base tracking-widest text-[#92400E]"></span>
                         </div>
                         
-                        <!-- Khung ảnh QR -->
-                        <div class="p-2 border-2 border-dashed border-green-300 rounded-2xl inline-block bg-white relative">
-                            <img id="qr-image" src="" alt="QR Thanh toán" class="w-48 h-48 object-contain">
-                            <!-- Overlay tải ảnh -->
-                            <div id="loading-qr" class="absolute inset-0 bg-white/80 flex flex-col items-center justify-center rounded-xl">
-                                <div class="w-8 h-8 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
-                                <span class="text-xs font-bold text-green-700 mt-2">Đang tạo mã...</span>
+                        <!-- Khung Canvas QR Nghệ Thuật (8 mẫu nhảy ngẫu nhiên giống file Python) -->
+                        <div class="flex flex-col items-center">
+                            <div class="relative inline-flex items-center justify-center rounded-2xl bg-gradient-to-b from-slate-50 to-white p-2 border border-emerald-100 shadow-inner">
+                                <canvas id="qr-canvas" width="488" height="436"
+                                    class="w-[244px] h-[218px] cursor-pointer select-none"
+                                    title="Click trực tiếp vào mã QR để đổi sang mẫu nghệ thuật ngẫu nhiên khác"></canvas>
+                                
+                                <!-- Overlay tải ảnh -->
+                                <div id="loading-qr" class="absolute inset-0 bg-white/85 backdrop-blur-[1px] flex flex-col items-center justify-center rounded-2xl">
+                                    <div class="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+                                    <span class="text-xs font-bold text-emerald-700 mt-2">Đang tạo mã QR...</span>
+                                </div>
+                            </div>
+
+                            <!-- Thanh hiển thị tên mẫu & nút đổi mẫu ngẫu nhiên -->
+                            <div class="w-full max-w-[264px] flex items-center justify-between mt-2 px-1">
+                                <span id="qr-style-label" class="text-[11px] italic text-slate-500 truncate">Mẫu: Đang chọn...</span>
+                                <button type="button" id="btn-shuffle-qr"
+                                    class="bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 text-[11px] font-bold px-2.5 py-1 rounded-lg border border-emerald-200 transition-all shrink-0">
+                                    🎲 Đổi mẫu QR
+                                </button>
                             </div>
                         </div>
 
-                        <div class="bg-gray-50 rounded-xl p-4 text-left space-y-3 border border-gray-100">
-                            <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+                        <!-- Bảng thông tin chuyển khoản -->
+                        <div class="bg-slate-50/90 rounded-2xl p-4 text-left space-y-2.5 border border-slate-200/70">
+                            <div class="flex justify-between items-center border-b border-slate-200/70 pb-2">
                                 <span class="text-xs text-gray-500">Ngân hàng</span>
-                                <span class="font-bold text-sm text-[#1B4D3E]">MBBank</span>
+                                <span class="font-bold text-sm text-[#1B4D3E]">MBBank — DOAN NGOC AN</span>
                             </div>
-                            <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+                            <div class="flex justify-between items-center border-b border-slate-200/70 pb-2">
                                 <span class="text-xs text-gray-500">Số tài khoản</span>
-                                <span class="font-bold text-sm text-[#1B4D3E]">1000108018888</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-mono font-bold text-sm text-[#1B4D3E]">1000108018888</span>
+                                    <button type="button" class="btn-copy-text text-[11px] bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md font-bold transition-colors" data-copy="1000108018888">Chép</button>
+                                </div>
                             </div>
-                            <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+                            <div class="flex justify-between items-center border-b border-slate-200/70 pb-2">
                                 <span class="text-xs text-gray-500">Số tiền thanh toán</span>
-                                <span id="display-amount" class="font-black text-sm text-green-700">552.000 VNĐ</span>
+                                <span id="display-amount" class="font-black text-sm text-emerald-700">552.000 VNĐ</span>
                             </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-xs text-gray-500">Nội dung CK</span>
-                                <span id="display-content" class="font-bold text-sm text-red-600 bg-red-50 px-2 py-1 rounded border border-red-100"></span>
+                            <div class="flex justify-between items-center gap-2">
+                                <span class="text-xs text-gray-500 shrink-0">Nội dung CK</span>
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span id="display-content" class="font-mono font-bold text-xs sm:text-sm text-red-600 bg-red-50 px-2 py-1 rounded-lg border border-red-200/80 truncate"></span>
+                                    <button type="button" id="btn-copy-content" class="btn-copy-text text-[11px] bg-white hover:bg-red-50 text-red-600 border border-red-200 px-2 py-0.5 rounded-md font-bold transition-colors shrink-0" data-copy="">Chép</button>
+                                </div>
                             </div>
                         </div>
                         
-                        <!-- Nút Tải QR -->
-                        <button id="btn-download-qr" class="w-full border-2 border-[#1E3A8A] text-[#1E3A8A] font-bold py-2.5 rounded-xl hover:bg-blue-50 transition-colors flex items-center justify-center gap-2">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                            TẢI ẢNH MÃ QR
-                        </button>
+                        <!-- Nhóm nút thao tác -->
+                        <div class="space-y-2.5 pt-1">
+                            <button id="btn-download-qr"
+                                class="w-full border-2 border-[#1E3A8A] text-[#1E3A8A] font-bold text-sm py-2.5 rounded-xl hover:bg-blue-50 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                TẢI ẢNH MÃ QR
+                            </button>
 
-                        <!-- Nút Kiểm tra API -->
-                        <button id="btn-check-api" class="w-full bg-[#27AE60] hover:bg-green-600 text-white font-extrabold py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span>ĐÃ THANH TOÁN - KIỂM TRA</span>
-                        </button>
+                            <button id="btn-check-api"
+                                class="w-full bg-gradient-to-r from-[#16A34A] to-[#15803D] hover:from-[#22C55E] hover:to-[#16A34A] text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md shadow-green-600/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>ĐÃ THANH TOÁN - KIỂM TRA</span>
+                            </button>
+                        </div>
                         
                         <!-- Quay lại sửa mã -->
-                        <button id="btn-back" class="text-xs text-gray-500 hover:text-green-700 underline mt-2">
-                            Nhập sai mã? Quay lại sửa
+                        <button id="btn-back" class="text-xs font-semibold text-gray-500 hover:text-emerald-700 underline underline-offset-2 pt-1">
+                            ← Nhập sai mã? Quay lại sửa
                         </button>
 
                         <!-- Vùng hiển thị thông báo -->
-                        <div id="api-message" class="text-sm font-bold mt-2 hidden-step px-3 py-2 rounded-lg"></div>
+                        <div id="api-message" class="text-sm font-bold mt-2 hidden-step px-3.5 py-2.5 rounded-xl text-left"></div>
                     </div>
                     
                 </div>
@@ -277,7 +396,7 @@
         <p class="font-semibold text-gray-300 mb-1">&copy; 2026 DNAPlugin. <br>Bản quyền thuộc về tác giả Đoàn Ngọc Ấn.</p>
     </footer>
 
-    <!-- JAVASCRIPT XỬ LÝ LOGIC THANH TOÁN & MÃ GIỚI THIỆU -->
+    <!-- JAVASCRIPT XỬ LÝ KHUNG QR NGHỆ THUẬT NGẪU NHIÊN, THANH TOÁN & MÃ GIỚI THIỆU -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const GOOGLE_APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDQWnUbyGRsjPhaTQjfQkHl2bVKOxJp37MG-Sl6IeJzV-F_2f-3qAlmSuiJE--Sw2l/exec";
@@ -286,6 +405,20 @@
             const ACC_NAME = "DOAN NGOC AN";
             const BASE_AMOUNT = 552000;
             const DISCOUNT_AMOUNT = 530000;
+
+            // =========================================================================
+            // BỘ 8 MẪU QR NGHỆ THUẬT NGẪU NHIÊN (TƯƠNG TỰ StylizedQRFrame TRONG PYTHON)
+            // =========================================================================
+            const QR_TEMPLATES = [
+                { id: "forest_wreath", name: "Vòng Lá Rừng",       c1: "#14532D", c2: "#0F766E" },
+                { id: "scan_me_dark",  name: "Thẻ Đen SCAN ME",    c1: "#111827", c2: "#1E3A8A" },
+                { id: "autumn_forest", name: "Lá Thu Ấm Áp",       c1: "#7C2D12", c2: "#B45309" },
+                { id: "meadow_sky",    name: "Đồi Cỏ & Trời Xanh", c1: "#1B5E20", c2: "#2E7D32" },
+                { id: "festive_red",   name: "Hoa Xuân Đỏ Vàng",   c1: "#991B1B", c2: "#C62828" },
+                { id: "layered_paper", name: "Giấy Chồng Cổ Điển", c1: "#1E3A8A", c2: "#334155" },
+                { id: "sparkle_royal", name: "Sao Tím Hoàng Gia",  c1: "#4A148C", c2: "#7E22CE" },
+                { id: "ruby_heart",    name: "Trái Tim Đỏ Ruby",   c1: "#880E4F", c2: "#BE123C" }
+            ];
 
             // Các phần tử DOM
             const stepInput = document.getElementById('step-input-data');
@@ -307,9 +440,13 @@
             const btnBack = document.getElementById('btn-back');
             const btnDownload = document.getElementById('btn-download-qr');
             const btnCheck = document.getElementById('btn-check-api');
+            const btnShuffleQr = document.getElementById('btn-shuffle-qr');
+            const btnCopyContent = document.getElementById('btn-copy-content');
             const apiMessage = document.getElementById('api-message');
             
-            const qrImage = document.getElementById('qr-image');
+            const qrCanvas = document.getElementById('qr-canvas');
+            const qrCtx = qrCanvas.getContext('2d');
+            const qrStyleLabel = document.getElementById('qr-style-label');
             const loadingQr = document.getElementById('loading-qr');
             const displayHwid = document.getElementById('display-hwid');
             const displayContent = document.getElementById('display-content');
@@ -320,6 +457,504 @@
             let currentQrUrl = "";
             let verifiedRefCode = "";
             let activeAmount = BASE_AMOUNT;
+
+            // Trạng thái vẽ Canvas QR
+            let currentTplIdx = Math.floor(Math.random() * QR_TEMPLATES.length);
+            let rawQrImage = null;
+            let isQrOnlyMode = true;
+            let logoImage = null;
+
+            // Tải sẵn logo DNAPlugin.png để chèn ở tâm mã QR
+            (function preloadLogo() {
+                const img = new Image();
+                img.onload = () => {
+                    logoImage = img;
+                    if (rawQrImage) renderStylizedQR();
+                };
+                img.src = "DNAPlugin.png";
+            })();
+
+            // --- CÁC HÀM VẼ HỌA TIẾT VECTOR TRÊN CANVAS (TỶ LỆ GỐC 244 x 218, SCALE 2X RETINA) ---
+            function roundRectPath(ctx, x, y, w, h, r) {
+                const radius = Math.min(r, w / 2, h / 2);
+                ctx.beginPath();
+                ctx.moveTo(x + radius, y);
+                ctx.arcTo(x + w, y, x + w, y + h, radius);
+                ctx.arcTo(x + w, y + h, x, y + h, radius);
+                ctx.arcTo(x, y + h, x, y, radius);
+                ctx.arcTo(x, y, x + w, y, radius);
+                ctx.closePath();
+            }
+
+            function drawSoftCard(ctx, x, y, w, h, radius = 12, borderColor = "#E0E0E0", borderW = 1.4, bg = "#FFFFFF") {
+                ctx.save();
+                roundRectPath(ctx, x, y + 2.5, w, h, radius);
+                ctx.fillStyle = "rgba(0, 0, 0, 0.09)";
+                ctx.fill();
+
+                roundRectPath(ctx, x, y, w, h, radius);
+                ctx.fillStyle = bg;
+                ctx.fill();
+                if (borderColor) {
+                    ctx.strokeStyle = borderColor;
+                    ctx.lineWidth = borderW;
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            function drawMiniLeaf(ctx, x, y, angleDeg, length, width, color) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate((angleDeg * Math.PI) / 180);
+
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(length * 0.35, -width, length * 0.78, -width * 0.65, length, 0);
+                ctx.bezierCurveTo(length * 0.78, width * 0.65, length * 0.35, width, 0, 0);
+                ctx.fillStyle = color;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(1.5, 0);
+                ctx.lineTo(length * 0.76, 0);
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+                ctx.lineWidth = 0.75;
+                ctx.lineCap = "round";
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function drawBlossom(ctx, cx, cy, r, petalColor, centerColor = "#FBBF24") {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.fillStyle = petalColor;
+                for (let deg = 0; deg < 360; deg += 72) {
+                    ctx.save();
+                    ctx.rotate((deg * Math.PI) / 180);
+                    ctx.beginPath();
+                    ctx.ellipse(0, -r + r * 0.44, r * 0.36, r * 0.44, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 0.32, 0, Math.PI * 2);
+                ctx.fillStyle = centerColor;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawSparkle(ctx, cx, cy, r, color) {
+                const inn = r * 0.24;
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - r);
+                ctx.quadraticCurveTo(cx + inn, cy - inn, cx + r, cy);
+                ctx.quadraticCurveTo(cx + inn, cy + inn, cx, cy + r);
+                ctx.quadraticCurveTo(cx - inn, cy + inn, cx - r, cy);
+                ctx.quadraticCurveTo(cx - inn, cy - inn, cx, cy - r);
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawHeart(ctx, cx, cy, size, color) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                const s = size / 2;
+                ctx.beginPath();
+                ctx.moveTo(0, s * 0.88);
+                ctx.bezierCurveTo(-s * 1.35, s * 0.12, -s * 1.25, -s * 0.95, 0, -s * 0.25);
+                ctx.bezierCurveTo(s * 1.25, -s * 0.95, s * 1.35, s * 0.12, 0, s * 0.88);
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function buildTintedQrCanvas(img, tpl) {
+                const w = img.naturalWidth || 300;
+                const h = img.naturalHeight || 300;
+                const off = document.createElement('canvas');
+                off.width = w;
+                off.height = h;
+                const octx = off.getContext('2d');
+
+                octx.fillStyle = "#FFFFFF";
+                octx.fillRect(0, 0, w, h);
+                octx.drawImage(img, 0, 0, w, h);
+
+                if (isQrOnlyMode) {
+                    // Chế độ hòa trộn Screen: giữ nguyên nền trắng 100%, nhuộm màu chấm đen thành gradient chủ đạo
+                    octx.globalCompositeOperation = "screen";
+                    const grad = octx.createLinearGradient(0, 0, w, h);
+                    grad.addColorAt ? null : null;
+                    grad.addColorStop(0, tpl.c1);
+                    grad.addColorStop(1, tpl.c2);
+                    octx.fillStyle = grad;
+                    octx.fillRect(0, 0, w, h);
+                    octx.globalCompositeOperation = "source-over";
+                }
+                return off;
+            }
+
+            function drawCenterLogo(ctx, qrX, qrY, qrW, qrH, tpl) {
+                if (!isQrOnlyMode || !logoImage) return;
+                const qrSide = Math.min(qrW, qrH);
+                const badgeSz = Math.max(22, Math.min(30, qrSide * 0.21));
+                const bx = qrX + (qrW - badgeSz) / 2;
+                const by = qrY + (qrH - badgeSz) / 2;
+
+                ctx.save();
+                roundRectPath(ctx, bx, by, badgeSz, badgeSz, 5.5);
+                ctx.fillStyle = "#FFFFFF";
+                ctx.fill();
+                ctx.strokeStyle = tpl.c1;
+                ctx.lineWidth = 1.1;
+                ctx.stroke();
+
+                const pad = 2.2;
+                const lx = bx + pad, ly = by + pad, lw = badgeSz - pad * 2, lh = badgeSz - pad * 2;
+                roundRectPath(ctx, lx, ly, lw, lh, 3.8);
+                ctx.clip();
+                ctx.drawImage(logoImage, lx, ly, lw, lh);
+                ctx.restore();
+            }
+
+            function drawQrInRect(ctx, x, y, w, h, tpl) {
+                if (!rawQrImage) return;
+                const tinted = buildTintedQrCanvas(rawQrImage, tpl);
+                const ratio = Math.min(w / tinted.width, h / tinted.height);
+                const dw = tinted.width * ratio;
+                const dh = tinted.height * ratio;
+                const dx = x + (w - dw) / 2;
+                const dy = y + (h - dh) / 2;
+
+                ctx.drawImage(tinted, dx, dy, dw, dh);
+                drawCenterLogo(ctx, dx, dy, dw, dh, tpl);
+            }
+
+            // Vẽ toàn bộ khung QR theo mẫu hiện tại
+            function renderStylizedQR() {
+                const tpl = QR_TEMPLATES[currentTplIdx];
+                qrStyleLabel.textContent = `Mẫu: ${tpl.name}`;
+
+                const W = 244, H = 218;
+                const scale = 2; // Độ phân giải 2x sắc nét
+                qrCanvas.width = W * scale;
+                qrCanvas.height = H * scale;
+
+                const ctx = qrCtx;
+                ctx.save();
+                ctx.scale(scale, scale);
+                ctx.clearRect(0, 0, W, H);
+
+                const cx = W / 2, cy = H / 2;
+                const tid = tpl.id;
+
+                if (tid === "forest_wreath") {
+                    const card = { x: cx - 72, y: cy - 72, w: 144, h: 144 };
+                    roundRectPath(ctx, card.x - 9, card.y - 9, card.w + 18, card.h + 18, 20);
+                    ctx.fillStyle = "#E8F5E9";
+                    ctx.fill();
+
+                    drawSoftCard(ctx, card.x, card.y, card.w, card.h, 14, "#66BB6A", 1.8);
+                    drawQrInRect(ctx, card.x + 7, card.y + 7, card.w - 14, card.h - 14, tpl);
+
+                    const leaves = [
+                        [44, 52, -135, 22, 7.5, "#2E7D32"], [48, 42, -95, 19, 6.5, "#66BB6A"], [40, 62, 175, 18, 6.5, "#43A047"],
+                        [198, 46, -42, 22, 7.5, "#2E7D32"], [190, 38, -82, 18, 6.0, "#81C784"], [204, 58, 12, 18, 6.5, "#43A047"],
+                        [46, 172, 138, 22, 7.5, "#2E7D32"], [55, 180, 96, 18, 6.0, "#66BB6A"], [40, 160, -168, 17, 6.0, "#81C784"],
+                        [196, 168, 45, 22, 7.5, "#2E7D32"], [188, 178, 86, 19, 6.5, "#43A047"], [202, 156, -8, 17, 6.0, "#66BB6A"]
+                    ];
+                    leaves.forEach(l => drawMiniLeaf(ctx, ...l));
+                    drawBlossom(ctx, 48, 44, 7.5, "#F48FB1", "#FFF59D");
+                    drawBlossom(ctx, 196, 172, 7.5, "#FFCC80", "#EF6C00");
+                    drawBlossom(ctx, 195, 44, 6.0, "#80CBC4", "#FFFFFF");
+                    drawBlossom(ctx, 48, 174, 6.0, "#A5D6A7", "#FFFFFF");
+
+                } else if (tid === "scan_me_dark") {
+                    const outer = { x: cx - 80, y: 7, w: 160, h: 202 };
+                    roundRectPath(ctx, outer.x, outer.y + 3, outer.w, outer.h, 16);
+                    ctx.fillStyle = "rgba(0,0,0,0.14)";
+                    ctx.fill();
+
+                    const bgGrad = ctx.createLinearGradient(outer.x, outer.y, outer.x + outer.w, outer.y + outer.h);
+                    bgGrad.addColorStop(0, "#1F2937");
+                    bgGrad.addColorStop(1, "#111827");
+                    roundRectPath(ctx, outer.x, outer.y, outer.w, outer.h, 16);
+                    ctx.fillStyle = bgGrad;
+                    ctx.fill();
+                    ctx.strokeStyle = "#374151";
+                    ctx.lineWidth = 1.2;
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.font = "bold 14px 'Segoe UI', sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText("S C A N   M E", cx, outer.y + 23);
+
+                    const inner = { x: cx - 68, y: outer.y + 42, w: 136, h: 136 };
+                    roundRectPath(ctx, inner.x, inner.y, inner.w, inner.h, 10);
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.fill();
+                    drawQrInRect(ctx, inner.x + 6, inner.y + 6, inner.w - 12, inner.h - 12, tpl);
+
+                    ctx.fillStyle = "#9CA3AF";
+                    ctx.font = "bold 9.5px 'Segoe UI', sans-serif";
+                    ctx.fillText("VIETQR 24/7", cx, inner.y + inner.h + 13);
+
+                } else if (tid === "autumn_forest") {
+                    const card = { x: cx - 72, y: cy - 72, w: 144, h: 144 };
+                    roundRectPath(ctx, card.x - 7, card.y - 7, card.w + 14, card.h + 14, 10);
+                    ctx.fillStyle = "#FFFBEB";
+                    ctx.fill();
+                    ctx.strokeStyle = "#D97706";
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+
+                    drawSoftCard(ctx, card.x, card.y, card.w, card.h, 8, "#F59E0B", 1.2);
+                    drawQrInRect(ctx, card.x + 7, card.y + 7, card.w - 14, card.h - 14, tpl);
+
+                    const autLeaves = [
+                        [42, 46, -135, 25, 8.5, "#B45309"], [56, 36, -68, 22, 7.5, "#2E7D32"],
+                        [38, 62, 160, 20, 7.0, "#EA580C"], [46, 36, -108, 17, 6.0, "#F59E0B"],
+                        [200, 172, 42, 25, 8.5, "#B45309"], [186, 182, 112, 22, 7.5, "#2E7D32"],
+                        [204, 156, -15, 20, 7.0, "#DC2626"], [194, 180, 76, 17, 6.0, "#F59E0B"]
+                    ];
+                    autLeaves.forEach(l => drawMiniLeaf(ctx, ...l));
+                    [[198, 42, "#F59E0B"], [206, 52, "#EA580C"], [42, 176, "#2E7D32"], [34, 165, "#F59E0B"]].forEach(([dx, dy, col]) => {
+                        ctx.beginPath();
+                        ctx.arc(dx, dy, 3.2, 0, Math.PI * 2);
+                        ctx.fillStyle = col;
+                        ctx.fill();
+                    });
+
+                } else if (tid === "meadow_sky") {
+                    const scene = { x: cx - 92, y: cy - 92, w: 184, h: 184 };
+                    roundRectPath(ctx, scene.x, scene.y + 3, scene.w, scene.h, 18);
+                    ctx.fillStyle = "rgba(0,0,0,0.09)";
+                    ctx.fill();
+
+                    ctx.save();
+                    roundRectPath(ctx, scene.x, scene.y, scene.w, scene.h, 18);
+                    ctx.clip();
+
+                    const sky = ctx.createLinearGradient(scene.x, scene.y, scene.x, scene.y + scene.h);
+                    sky.addColorStop(0, "#BAE6FD");
+                    sky.addColorStop(0.65, "#E0F2FE");
+                    sky.addColorStop(1, "#DCFCE7");
+                    ctx.fillStyle = sky;
+                    ctx.fillRect(scene.x, scene.y, scene.w, scene.h);
+
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+                    ctx.beginPath(); ctx.ellipse(scene.x + 32, scene.y + 19, 22, 9, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.ellipse(scene.x + 40, scene.y + 14, 16, 9, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.ellipse(scene.x + scene.w - 35, scene.y + 22, 21, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+                    const bottom = scene.y + scene.h;
+                    const right = scene.x + scene.w;
+                    ctx.beginPath();
+                    ctx.moveTo(scene.x, bottom);
+                    ctx.lineTo(scene.x, bottom - 46);
+                    ctx.quadraticCurveTo(cx - 20, bottom - 72, right, bottom - 34);
+                    ctx.lineTo(right, bottom);
+                    ctx.closePath();
+                    ctx.fillStyle = "#86EFAC";
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.moveTo(scene.x, bottom);
+                    ctx.lineTo(scene.x, bottom - 26);
+                    ctx.quadraticCurveTo(cx + 26, bottom - 60, right, bottom - 40);
+                    ctx.lineTo(right, bottom);
+                    ctx.closePath();
+                    ctx.fillStyle = "#4ADE80";
+                    ctx.fill();
+
+                    [42, 54, 182, 194].forEach(gx => {
+                        drawMiniLeaf(ctx, gx, bottom - 4, -108, 20, 4.5, "#16A34A");
+                        drawMiniLeaf(ctx, gx + 4, bottom - 4, -72, 18, 4.2, "#15803D");
+                    });
+                    drawBlossom(ctx, 58, bottom - 16, 5.0, "#FFFFFF", "#FACC15");
+                    drawBlossom(ctx, 182, bottom - 15, 5.0, "#FDE047", "#EA580C");
+                    ctx.restore();
+
+                    roundRectPath(ctx, scene.x, scene.y, scene.w, scene.h, 18);
+                    ctx.strokeStyle = "#7DD3FC";
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    const card = { x: cx - 65, y: cy - 68, w: 130, h: 130 };
+                    drawSoftCard(ctx, card.x, card.y, card.w, card.h, 12, "#FFFFFF", 1.5);
+                    drawQrInRect(ctx, card.x + 6, card.y + 6, card.w - 12, card.h - 12, tpl);
+
+                } else if (tid === "festive_red") {
+                    const card = { x: cx - 72, y: cy - 72, w: 144, h: 144 };
+                    roundRectPath(ctx, card.x - 7, card.y - 7, card.w + 14, card.h + 14, 16);
+                    ctx.fillStyle = "#FFFDF5";
+                    ctx.fill();
+                    ctx.strokeStyle = "#F59E0B";
+                    ctx.lineWidth = 2.2;
+                    ctx.stroke();
+
+                    drawSoftCard(ctx, card.x, card.y, card.w, card.h, 12, "#DC2626", 1.8);
+                    drawQrInRect(ctx, card.x + 7, card.y + 7, card.w - 14, card.h - 14, tpl);
+
+                    drawMiniLeaf(ctx, 44, 72, -145, 18, 5.5, "#15803D");
+                    drawMiniLeaf(ctx, 198, 142, 35, 18, 5.5, "#15803D");
+                    drawBlossom(ctx, 44, 58, 11.0, "#EF4444", "#FDE047");
+                    drawBlossom(ctx, 40, 82, 7.5, "#F97316", "#FEF08A");
+                    drawBlossom(ctx, 198, 126, 11.0, "#EF4444", "#FDE047");
+                    drawBlossom(ctx, 194, 152, 7.5, "#F59E0B", "#FFFFFF");
+                    drawSparkle(ctx, 196, 46, 8.0, "#F59E0B");
+                    drawSparkle(ctx, 46, 170, 7.0, "#EF4444");
+
+                } else if (tid === "layered_paper") {
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate((-7 * Math.PI) / 180);
+                    roundRectPath(ctx, -73, -73, 146, 146, 6);
+                    ctx.fillStyle = "#E2E8F0";
+                    ctx.fill();
+                    ctx.strokeStyle = "#94A3B8";
+                    ctx.lineWidth = 1.2;
+                    ctx.stroke();
+                    ctx.restore();
+
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate((6 * Math.PI) / 180);
+                    roundRectPath(ctx, -73, -73, 146, 146, 6);
+                    ctx.fillStyle = "#F1F5F9";
+                    ctx.fill();
+                    ctx.strokeStyle = "#94A3B8";
+                    ctx.lineWidth = 1.2;
+                    ctx.stroke();
+                    ctx.restore();
+
+                    const card = { x: cx - 72, y: cy - 72, w: 144, h: 144 };
+                    drawSoftCard(ctx, card.x, card.y, card.w, card.h, 6, "#64748B", 1.3);
+                    drawQrInRect(ctx, card.x + 7, card.y + 7, card.w - 14, card.h - 14, tpl);
+
+                    drawMiniLeaf(ctx, 40, 174, -22, 34, 8.5, "#0284C7");
+                    drawMiniLeaf(ctx, 52, 178, 12, 22, 5.5, "#0F766E");
+
+                } else if (tid === "sparkle_royal") {
+                    const card = { x: cx - 72, y: cy - 72, w: 144, h: 144 };
+                    roundRectPath(ctx, card.x - 7, card.y - 7, card.w + 14, card.h + 14, 14);
+                    ctx.fillStyle = "#FAF5FF";
+                    ctx.fill();
+                    ctx.strokeStyle = "#D8B4FE";
+                    ctx.lineWidth = 1.8;
+                    ctx.stroke();
+
+                    drawSoftCard(ctx, card.x, card.y, card.w, card.h, 11, "#9333EA", 1.6);
+                    drawQrInRect(ctx, card.x + 7, card.y + 7, card.w - 14, card.h - 14, tpl);
+
+                    const sparkles = [
+                        [38, 42, 11.5, "#F59E0B"], [54, 28, 6.5, "#A855F7"],
+                        [204, 46, 10.5, "#EC4899"], [190, 28, 6.0, "#F59E0B"],
+                        [36, 172, 9.5, "#9333EA"], [52, 186, 6.5, "#F59E0B"],
+                        [204, 174, 11.5, "#F59E0B"], [188, 188, 6.5, "#EC4899"]
+                    ];
+                    sparkles.forEach(s => drawSparkle(ctx, ...s));
+
+                } else { // ruby_heart
+                    const card = { x: cx - 71, y: 14, w: 142, h: 142 };
+                    drawSoftCard(ctx, card.x, card.y, card.w, card.h, 14, "#E11D48", 2.2);
+                    drawQrInRect(ctx, card.x + 7, card.y + 7, card.w - 14, card.h - 14, tpl);
+
+                    const drops = [
+                        [64, 182, 11.0, "#F43F5E"],
+                        [92, 196, 14.0, "#E11D48"],
+                        [120, 184, 12.0, "#FB7185"],
+                        [148, 198, 14.0, "#BE123C"],
+                        [176, 182, 11.0, "#F43F5E"]
+                    ];
+                    drops.forEach(([hx, hy, hsz, hcol]) => {
+                        ctx.save();
+                        ctx.setLineDash([3, 3]);
+                        ctx.strokeStyle = "#FDA4AF";
+                        ctx.lineWidth = 1.2;
+                        ctx.beginPath();
+                        ctx.moveTo(hx, card.y + card.h + 1);
+                        ctx.lineTo(hx, hy - hsz * 0.45);
+                        ctx.stroke();
+                        ctx.restore();
+                        drawHeart(ctx, hx, hy, hsz, hcol);
+                    });
+                    drawHeart(ctx, 44, 34, 10.0, "#FB7185");
+                    drawHeart(ctx, 198, 34, 10.0, "#E11D48");
+                }
+
+                ctx.restore();
+            }
+
+            // Chọn ngẫu nhiên một mẫu QR khác mẫu hiện tại
+            function randomizeQrStyle() {
+                const choices = QR_TEMPLATES.map((_, idx) => idx).filter(i => i !== currentTplIdx);
+                currentTplIdx = choices[Math.floor(Math.random() * choices.length)];
+                renderStylizedQR();
+            }
+
+            qrCanvas.addEventListener('click', randomizeQrStyle);
+            btnShuffleQr.addEventListener('click', randomizeQrStyle);
+
+            // Tải ảnh QR từ VietQR (ưu tiên qr_only.png để tô màu & chèn logo tâm chuẩn nhất)
+            function loadVietQrImage(encodedInfo, encodedName) {
+                const primaryUrl = `https://img.vietqr.io/image/${BANK_ID}-${ACC_NO}-qr_only.png?amount=${activeAmount}&addInfo=${encodedInfo}&accountName=${encodedName}`;
+                const fallbackUrl = `https://img.vietqr.io/image/${BANK_ID}-${ACC_NO}-compact2.png?amount=${activeAmount}&addInfo=${encodedInfo}&accountName=${encodedName}`;
+                currentQrUrl = fallbackUrl;
+
+                loadingQr.classList.remove('hidden');
+                loadingQr.innerHTML = `
+                    <div class="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+                    <span class="text-xs font-bold text-emerald-700 mt-2">Đang tạo mã QR...</span>
+                `;
+
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = () => {
+                    rawQrImage = img;
+                    isQrOnlyMode = true;
+                    loadingQr.classList.add('hidden');
+                    renderStylizedQR();
+                };
+                img.onerror = () => {
+                    const fallbackImg = new Image();
+                    fallbackImg.crossOrigin = "anonymous";
+                    fallbackImg.onload = () => {
+                        rawQrImage = fallbackImg;
+                        isQrOnlyMode = false;
+                        loadingQr.classList.add('hidden');
+                        renderStylizedQR();
+                    };
+                    fallbackImg.onerror = () => {
+                        loadingQr.innerHTML = '<span class="text-red-500 text-xs font-bold px-3">Lỗi tải mã QR. Vui lòng kiểm tra mạng!</span>';
+                    };
+                    fallbackImg.src = fallbackUrl;
+                };
+                img.src = primaryUrl;
+            }
+
+            // Sao chép nhanh STK & Nội dung CK
+            document.querySelectorAll('.btn-copy-text').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const text = btn.getAttribute('data-copy');
+                    if (!text) return;
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        const old = btn.textContent;
+                        btn.textContent = "Đã chép ✓";
+                        setTimeout(() => { btn.textContent = old; }, 1600);
+                    } catch (e) {
+                        alert("Vui lòng chọn và sao chép thủ công: " + text);
+                    }
+                });
+            });
 
             // Cập nhật hiển thị giá trên Header
             function updatePriceUI(isDiscounted, refId = "") {
@@ -349,7 +984,7 @@
                 }
             });
 
-            // Hàm kiểm tra mã giới thiệu trên Google Sheet (Áp dụng cho mọi thiết bị hợp lệ trên hệ thống)
+            // Hàm kiểm tra mã giới thiệu trên Google Sheet
             async function verifyReferralCode(refCode, buyerHwid) {
                 if (!refCode) {
                     updatePriceUI(false);
@@ -359,20 +994,20 @@
                 if (refCode.length !== 8 || !/^[A-Z0-9]{8}$/.test(refCode)) {
                     updatePriceUI(false);
                     refStatusMsg.textContent = "❌ Mã giới thiệu phải gồm đúng 8 ký tự chữ hoặc số!";
-                    refStatusMsg.className = "text-xs mt-1.5 font-bold text-red-600";
+                    refStatusMsg.className = "text-xs mt-2 font-bold text-red-600";
                     return false;
                 }
                 if (buyerHwid && refCode === buyerHwid) {
                     updatePriceUI(false);
                     refStatusMsg.textContent = "⚠️ Không thể dùng Mã thiết bị của chính bạn làm mã giới thiệu!";
-                    refStatusMsg.className = "text-xs mt-1.5 font-bold text-red-600";
+                    refStatusMsg.className = "text-xs mt-2 font-bold text-red-600";
                     return false;
                 }
 
                 btnApplyRef.disabled = true;
                 btnApplyRef.textContent = "ĐANG KIỂM TRA...";
                 refStatusMsg.textContent = "⏳ Đang kiểm tra mã thiết bị giới thiệu trên hệ thống...";
-                refStatusMsg.className = "text-xs mt-1.5 font-semibold text-blue-700";
+                refStatusMsg.className = "text-xs mt-2 font-semibold text-blue-700";
 
                 try {
                     const url = `${GOOGLE_APP_SCRIPT_URL}?action=check_ref&hwid=${encodeURIComponent(refCode)}`;
@@ -383,18 +1018,18 @@
                         updatePriceUI(true, refCode);
                         const ownerHint = data.referrer_name ? ` (${data.referrer_name})` : "";
                         refStatusMsg.textContent = `✅ Hợp lệ! Mã giới thiệu${ownerHint} - Đã áp dụng ưu đãi còn 530.000đ.`;
-                        refStatusMsg.className = "text-xs mt-1.5 font-bold text-green-700";
+                        refStatusMsg.className = "text-xs mt-2 font-bold text-emerald-700";
                         return true;
                     } else {
                         updatePriceUI(false);
                         refStatusMsg.textContent = "❌ Không tìm thấy Mã thiết bị giới thiệu này trên hệ thống ứng dụng!";
-                        refStatusMsg.className = "text-xs mt-1.5 font-bold text-red-600";
+                        refStatusMsg.className = "text-xs mt-2 font-bold text-red-600";
                         return false;
                     }
                 } catch (e) {
                     updatePriceUI(false);
                     refStatusMsg.textContent = "⚠️ Không thể kết nối máy chủ để kiểm tra mã giới thiệu. Vui lòng thử lại!";
-                    refStatusMsg.className = "text-xs mt-1.5 font-bold text-red-600";
+                    refStatusMsg.className = "text-xs mt-2 font-bold text-red-600";
                     return false;
                 } finally {
                     btnApplyRef.disabled = false;
@@ -408,7 +1043,7 @@
                 const buyerHwid = inputDeviceId.value.trim().toUpperCase();
                 if (!refCode) {
                     refStatusMsg.textContent = "ℹ️ Vui lòng nhập Mã thiết bị của người giới thiệu (8 ký tự).";
-                    refStatusMsg.className = "text-xs mt-1.5 font-semibold text-orange-600";
+                    refStatusMsg.className = "text-xs mt-2 font-semibold text-orange-600";
                     return;
                 }
                 await verifyReferralCode(refCode, buyerHwid);
@@ -420,16 +1055,16 @@
                 
                 if (hwid.length !== 8 || !/^[A-Z0-9]{8}$/.test(hwid)) {
                     errorMsg.classList.remove('hidden');
+                    inputDeviceId.focus();
                     return;
                 }
                 errorMsg.classList.add('hidden');
 
-                // Nếu người dùng có nhập mã giới thiệu nhưng chưa bấm "Áp dụng" (hoặc đổi mã máy trùng mã giới thiệu)
                 const rawRef = inputRefCode.value.trim().toUpperCase();
                 if (rawRef.length > 0) {
                     if (rawRef === hwid || rawRef !== verifiedRefCode) {
                         const ok = await verifyReferralCode(rawRef, hwid);
-                        if (!ok) return; // Dừng lại nếu mã giới thiệu không hợp lệ
+                        if (!ok) return;
                     }
                 } else {
                     updatePriceUI(false);
@@ -438,27 +1073,21 @@
                 currentDeviceId = hwid;
                 currentUserName = inputUserName.value.trim() || "Web User";
 
-                // Nội dung chuyển khoản:
-                // - Không mã GT: DNAPlugin <8_KY_TU_MUA>
-                // - Có mã GT hợp lệ: DNAPlugin <8_KY_TU_MUA> GT<8_KY_TU_REF>
                 displayHwid.textContent = currentDeviceId;
                 const transferContent = verifiedRefCode
                     ? `DNAPlugin ${currentDeviceId} GT${verifiedRefCode}`
                     : `DNAPlugin ${currentDeviceId}`;
                 displayContent.textContent = transferContent;
+                btnCopyContent.setAttribute('data-copy', transferContent);
 
-                // Tạo URL QR VietQR với số tiền tương ứng (530000 hoặc 552000)
+                // Nhảy ngẫu nhiên 1 khung QR mới mỗi lần tạo mã
+                const choices = QR_TEMPLATES.map((_, idx) => idx).filter(i => i !== currentTplIdx);
+                currentTplIdx = choices[Math.floor(Math.random() * choices.length)];
+
+                // Tải ảnh QR và vẽ lên Canvas nghệ thuật
                 const encodedInfo = encodeURIComponent(transferContent);
                 const encodedName = encodeURIComponent(ACC_NAME);
-                currentQrUrl = `https://img.vietqr.io/image/${BANK_ID}-${ACC_NO}-compact2.png?amount=${activeAmount}&addInfo=${encodedInfo}&accountName=${encodedName}`;
-                
-                // Nạp ảnh QR
-                loadingQr.classList.remove('hidden');
-                qrImage.src = currentQrUrl;
-                qrImage.onload = () => loadingQr.classList.add('hidden');
-                qrImage.onerror = () => {
-                    loadingQr.innerHTML = '<span class="text-red-500 text-xs">Lỗi tải ảnh</span>';
-                };
+                loadVietQrImage(encodedInfo, encodedName);
 
                 // Đổi hiển thị
                 stepInput.classList.add('hidden-step');
@@ -473,27 +1102,38 @@
                 stepInput.classList.remove('hidden-step');
             });
 
-            // 3. Nút Tải Ảnh QR
+            // 3. Nút Tải Ảnh QR (Ưu tiên xuất thẳng tấm thẻ QR nghệ thuật từ Canvas)
             btnDownload.addEventListener('click', async () => {
                 const originalText = btnDownload.innerHTML;
                 btnDownload.innerHTML = "ĐANG TẢI...";
                 btnDownload.disabled = true;
 
                 try {
-                    const response = await fetch(currentQrUrl);
-                    const blob = await response.blob();
-                    const url = window.URL.createObjectURL(blob);
-                    
+                    const dataUrl = qrCanvas.toDataURL("image/png");
                     const a = document.createElement('a');
                     a.style.display = 'none';
-                    a.href = url;
+                    a.href = dataUrl;
                     a.download = `QR_DNAPlugin_${currentDeviceId}.png`;
                     document.body.appendChild(a);
                     a.click();
-                    
-                    window.URL.revokeObjectURL(url);
-                } catch (error) {
-                    alert("Trình duyệt chặn tải ảnh trực tiếp. Vui lòng nhấn giữ hoặc chuột phải vào mã QR để lưu.");
+                    a.remove();
+                } catch (canvasErr) {
+                    // Fallback nếu chạy file:// local khiến Canvas bị chặn CORS
+                    try {
+                        const response = await fetch(currentQrUrl);
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.style.display = 'none';
+                        a.href = url;
+                        a.download = `QR_DNAPlugin_${currentDeviceId}.png`;
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        window.URL.revokeObjectURL(url);
+                    } catch (error) {
+                        alert("Trình duyệt chặn tải ảnh trực tiếp. Vui lòng nhấn giữ hoặc chuột phải vào mã QR để lưu.");
+                    }
                 } finally {
                     btnDownload.innerHTML = originalText;
                     btnDownload.disabled = false;
@@ -507,7 +1147,7 @@
                 btnCheck.disabled = true;
                 
                 apiMessage.classList.add('hidden-step');
-                apiMessage.className = "text-sm font-bold mt-3 px-3 py-2 rounded-lg";
+                apiMessage.className = "text-sm font-bold mt-2 px-3.5 py-2.5 rounded-xl text-left";
 
                 try {
                     const url = `${GOOGLE_APP_SCRIPT_URL}?hwid=${currentDeviceId}&name=${encodeURIComponent(currentUserName)}&action=check_pro`;
@@ -517,16 +1157,16 @@
                     apiMessage.classList.remove('hidden-step');
                     
                     if (data.status === 'active' || data.pro_status === 'active') {
-                        apiMessage.classList.add('bg-green-100', 'text-green-800', 'border', 'border-green-300');
+                        apiMessage.classList.add('bg-emerald-100', 'text-emerald-900', 'border', 'border-emerald-300');
                         apiMessage.innerHTML = "🎉 THÀNH CÔNG! Hệ thống đã xác nhận thanh toán. Hãy mở lại App trên điện thoại để sử dụng bản PRO.";
                         btnCheck.classList.add('hidden-step');
                     } else {
-                        apiMessage.classList.add('bg-orange-100', 'text-orange-800', 'border', 'border-orange-300');
+                        apiMessage.classList.add('bg-amber-100', 'text-amber-900', 'border', 'border-amber-300');
                         apiMessage.innerHTML = "⏳ Chưa nhận được giao dịch. Hệ thống thường mất 1-3 phút để đồng bộ dữ liệu ngân hàng, vui lòng thử lại sau!";
                     }
                 } catch (error) {
                     apiMessage.classList.remove('hidden-step');
-                    apiMessage.classList.add('bg-red-100', 'text-red-800', 'border', 'border-red-300');
+                    apiMessage.classList.add('bg-red-100', 'text-red-900', 'border', 'border-red-300');
                     apiMessage.innerHTML = "⚠️ Không thể kết nối tới máy chủ kích hoạt. Vui lòng kiểm tra kết nối mạng hoặc liên hệ Zalo 085.652.1139.";
                 } finally {
                     btnCheck.innerHTML = originalContent;
