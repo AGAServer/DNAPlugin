@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugins>
+  <pyqgis_plugin name="DoanNgocAnPlugin" version="4.0">
+    <description>Công cụ tiện ích hỗ trợ Kỹ thuật Lâm nghiệp trên QGIS.</description>
+    <about><![CDATA[Bộ công cụ hỗ trợ biên tập bản đồ và nghiệp vụ kỹ thuật lâm nghiệp trên QGIS, phát triển bởi Đoàn Ngọc Ấn.
+
+Kênh hỗ trợ kỹ thuật:
+- Trang chủ: https://www.dnaplugin.id.vn
+- Zalo: 085.652.1139
+- Group Zalo: https://zalo.me/g/tqpvylgqn23umbnzdles
+- Facebook: https://www.facebook.com/NgocAn.Digital
+- Group Facebook: https://www.facebook.com/groups/197030321506227
+
+Miễn trừ trách nhiệm:
+Plugin chỉ mang tính chất hỗ trợ nghiệp vụ và tham khảo. Trong quá trình xử lý, biên tập dữ liệu có thể phát sinh sai số; người dùng cần tự kiểm tra và chịu hoàn toàn trách nhiệm khi sử dụng kết quả đầu ra.]]></about>
+    <version>4.0</version>
+    <qgis_minimum_version>3.0</qgis_minimum_version>
+    <qgis_maximum_version>3.99</qgis_maximum_version>
+    <homepage>https://www.dnaplugin.id.vn</homepage>
+    <file_name>DoanNgocAnPlugin.zip</file_name>
+    <icon>https://www.dnaplugin.id.vn/qgis/icon.png</icon>
+    <author_name>Đoàn Ngọc Ấn</author_name>
+    <uploaded_by>Đoàn Ngọc Ấn</uploaded_by>
+    <download_url>https://github.com/AGAServer/DNAPlugin/releases/download/v4.0/DoanNgocAnPlugin.zip</download_url>
+    <qgis_ltr_url>https://download.qgis.org/downloads/QGIS-OSGeo4W-3.44.15-2.msi</qgis_ltr_url>
+    <experimental>False</experimental>
+    <deprecated>False</deprecated>
+    <tracker>https://zalo.me/g/tqpvylgqn23umbnzdles</tracker>
+    <repository>https://www.dnaplugin.id.vn</repository>
+    <tags>lam nghiep, ban do, qgis, vn2000, toa do, forestry, tao vung, tao diem, dnaplugin, doanngocanplugin</tags>
+  </pyqgis_plugin>
+</plugins>
