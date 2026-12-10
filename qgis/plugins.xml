@@ -21,7 +21,7 @@ Plugin chỉ mang tính chất hỗ trợ nghiệp vụ và tham khảo. Trong q
     <icon>https://www.dnaplugin.id.vn/qgis/icon.png</icon>
     <author_name>Đoàn Ngọc Ấn</author_name>
     <uploaded_by>Đoàn Ngọc Ấn</uploaded_by>
-    <download_url>https://github.com/AGAServer/DNAPlugin/releases/download/v4.0/DoanNgocAnPlugin.zip</download_url>
+    <download_url>https://github.com/AGAServer/DNAPlugin/releases/latest/download/DoanNgocAnPlugin.zip</download_url>
     <qgis_ltr_url>https://download.qgis.org/downloads/QGIS-OSGeo4W-3.44.15-2.msi</qgis_ltr_url>
     <experimental>False</experimental>
     <deprecated>False</deprecated>
