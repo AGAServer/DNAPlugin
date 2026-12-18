@@ -202,9 +202,9 @@
                                 <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-400/25 text-sky-200">365 ngày</span>
                             </div>
                             <p class="text-xl font-black text-white leading-none">290.000<span class="text-xs font-bold text-emerald-200">đ</span></p>
-                            <p class="text-[11px] text-emerald-200/80 mt-1.5">Tiết kiệm 70% so với gia hạn tháng</p>
+                            <p class="text-[11px] text-emerald-200/80 mt-1.5 line-through">Gốc: 310.000đ</p>
                         </div>
-                        <span class="mt-3 text-[11px] font-bold text-sky-300">Chỉ ~795đ / ngày</span>
+                        <span class="mt-3 text-[11px] font-bold text-sky-300">Giảm 20.000đ • ~795đ/ngày</span>
                     </button>
 
                     <!-- Thẻ Gói Vĩnh Viễn -->
@@ -323,10 +323,10 @@
 
                                 <button type="button" data-plan-select="yearly"
                                     class="form-plan-btn relative rounded-xl border-2 border-gray-200 bg-white px-2 py-2.5 text-center transition-all hover:border-emerald-400">
-                                    <span class="absolute -top-2 right-1.5 bg-sky-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">-70%</span>
+                                    <span class="absolute -top-2 right-1.5 bg-sky-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">-20K</span>
                                     <div class="text-[11px] font-extrabold text-gray-800">1 Năm</div>
                                     <div class="text-sm font-black text-[#0F3823] mt-0.5">290.000đ</div>
-                                    <div class="text-[10px] font-semibold text-gray-500">365 ngày</div>
+                                    <div class="text-[10px] font-semibold text-gray-400 line-through">310.000đ</div>
                                 </button>
 
                                 <button type="button" data-plan-select="lifetime"
@@ -334,7 +334,7 @@
                                     <span class="absolute -top-2 right-1.5 bg-red-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">HOT</span>
                                     <div class="text-[11px] font-extrabold text-gray-800">Vĩnh viễn</div>
                                     <div class="text-sm font-black text-emerald-700 mt-0.5">552.000đ</div>
-                                    <div class="text-[10px] font-semibold text-amber-600">Trọn đời</div>
+                                    <div class="text-[10px] font-semibold text-gray-400 line-through">690.000đ</div>
                                 </button>
                             </div>
                         </div>
@@ -525,8 +525,8 @@
                     durationPill: "✨ Mở khóa toàn bộ tính năng PRO • 365 ngày",
                     baseAmount: 290000,
                     discountAmount: 290000,
-                    oldPriceText: "Tiết kiệm 70% so với gói tháng (960.000 VNĐ/năm)",
-                    oldPriceStrike: false,
+                    oldPriceText: "Gốc: 310.000 VNĐ",
+                    oldPriceStrike: true,
                     allowRefDiscount: false,
                     transferSuffix: "365N"
                 },
@@ -1137,9 +1137,7 @@
                     displayAmount.textContent = `${formatVnd(plan.discountAmount)} (Đã giảm 22.000đ)`;
                 } else {
                     activeAmount = plan.baseAmount;
-                    if (!plan.allowRefDiscount) {
-                        verifiedRefCode = "";
-                    } else if (!isDiscounted) {
+                    if (!plan.allowRefDiscount || !isDiscounted) {
                         verifiedRefCode = "";
                     }
                     headerPriceText.textContent = formatVnd(plan.baseAmount);
@@ -1162,7 +1160,6 @@
                     card.classList.toggle('plan-card-active', card.getAttribute('data-plan-select') === planId);
                 });
 
-                // Nếu đang ở màn hình QR thì quay về Bước 1 để tạo lại đúng QR theo gói mới
                 if (!stepQR.classList.contains('hidden-step')) {
                     stepQR.classList.add('hidden-step');
                     stepInput.classList.remove('hidden-step');
