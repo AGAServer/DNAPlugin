@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugins>
-  <pyqgis_plugin name="DoanNgocAnPlugin" version="4.0">
+  <pyqgis_plugin name="DoanNgocAnPlugin" version="4.1">
     <description>Công cụ tiện ích hỗ trợ Kỹ thuật Lâm nghiệp trên QGIS.</description>
     <about><![CDATA[Bộ công cụ hỗ trợ biên tập bản đồ và nghiệp vụ kỹ thuật lâm nghiệp trên QGIS, phát triển bởi Đoàn Ngọc Ấn.
 
@@ -13,7 +13,7 @@ Kênh hỗ trợ kỹ thuật:
 
 Miễn trừ trách nhiệm:
 Plugin chỉ mang tính chất hỗ trợ nghiệp vụ và tham khảo. Trong quá trình xử lý, biên tập dữ liệu có thể phát sinh sai số; người dùng cần tự kiểm tra và chịu hoàn toàn trách nhiệm khi sử dụng kết quả đầu ra.]]></about>
-    <version>4.0</version>
+    <version>4.1</version>
     <qgis_minimum_version>3.0</qgis_minimum_version>
     <qgis_maximum_version>3.99</qgis_maximum_version>
     <homepage>https://www.dnaplugin.id.vn</homepage>
