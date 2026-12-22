@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tra cứu Mã số rừng &amp; Bản đồ Polygon | DoanNgocAnPlugin</title>
+  <meta name="theme-color" content="#1B5E20" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --green-dark: #1B4D3E;
+      --green-main: #2E7D32;
+      --green-light: #E8F5E9;
+      --accent: #0277BD;
+      --warn: #E65100;
+      --bg: #F1F5F3;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #D9E6DC;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.45);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: #DCFCE7; opacity: 0.95; }
+    .pill-badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 10px; }
+
+    .map-card {
+      position: relative;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 10px;
+    }
+    #map { width: 100%; height: 46vh; min-height: 300px; max-height: 520px; background: #1e293b; }
+    .map-fab-group {
+      position: absolute; right: 10px; bottom: 22px; z-index: 500;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .map-fab {
+      background: #fff; color: var(--green-dark);
+      border: 1px solid #CBD5E1; border-radius: 10px;
+      padding: 8px 11px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+      cursor: pointer; display: flex; align-items: center; gap: 5px;
+    }
+    .map-fab.active { background: #0284C7; color: #fff; border-color: #0369A1; }
+    .gps-banner {
+      display: none;
+      background: #E0F2FE; color: #0369A1;
+      border-top: 1px solid #BAE6FD;
+      padding: 7px 12px; font-size: 12px; font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    .lot-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px dashed var(--border);
+    }
+    .msr-code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 16px; font-weight: 800; color: var(--green-dark);
+      letter-spacing: 0.3px;
+    }
+    .tag {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700;
+    }
+    .tag-rt { background: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+    .tag-rtn { background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
+    .tag-geom { background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74; }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 600px) {
+      .actions-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .btn {
+      border: none; border-radius: 9px; padding: 10px 10px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      text-decoration: none; transition: transform 0.08s ease, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #1B5E20; color: #fff; }
+    .btn-kml { background: #0277BD; color: #fff; }
+    .btn-geo { background: #00695C; color: #fff; }
+    .btn-gpx { background: #6A1B9A; color: #fff; }
+    .btn-gmap { background: #D84315; color: #fff; }
+    .btn-copy { background: #EDF2F7; color: #1E293B; border: 1px solid #CBD5E1; }
+
+    .info-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .info-table th, .info-table td {
+      padding: 8px 6px; border-bottom: 1px solid #EEF2F0; text-align: left; vertical-align: top;
+    }
+    .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
+    .info-table th { width: 38%; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .info-table td { font-weight: 600; color: var(--text); word-break: break-word; }
+    .mono { font-family: Consolas, Monaco, monospace; font-size: 12.5px; }
+
+    .empty-box { text-align: center; padding: 26px 14px; }
+    .empty-box h2 { margin: 0 0 8px; color: var(--green-dark); font-size: 18px; }
+    .empty-box p { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+    textarea.manual-input {
+      width: 100%; min-height: 92px; padding: 10px;
+      border: 1.5px solid #CBD5E1; border-radius: 8px;
+      font-family: Consolas, monospace; font-size: 12px;
+      margin-bottom: 10px; resize: vertical;
+    }
+
+    .notice {
+      font-size: 11.5px; color: var(--muted);
+      background: #F8FAFC; border: 1px solid #E2E8F0;
+      border-radius: 8px; padding: 9px 11px; margin-top: 8px;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92); color: #fff;
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      z-index: 2000; display: none; box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    }
+    footer {
+      text-align: center; padding: 14px 10px 24px;
+      font-size: 11.5px; color: var(--muted);
+    }
+    footer a { color: var(--green-main); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🌲</div>
+      <div>
+        <div class="brand-title">Tra cứu Mã số rừng &amp; Bản đồ Polygon</div>
+        <div class="brand-sub">Biểu 07 — TT 63/2026/TT-BNNMT • DoanNgocAnPlugin</div>
+      </div>
+    </div>
+    <span class="pill-badge" id="hdrBadge">OFFLINE QR</span>
+  </header>
+
+  <div class="container">
+    <!-- TRẠNG THÁI CHƯA CÓ DỮ LIỆU / NHẬP THỦ CÔNG -->
+    <div id="emptyState" class="card empty-box" style="display:none;">
+      <h2>📱 Quét Mã QR Lô Rừng DoanNgocAnPlugin</h2>
+      <p>
+        Trang này tự động giải mã trực tiếp dữ liệu vùng <b>Polygon</b> ngay trong đường dẫn QR (không lưu lên máy chủ).
+        Hãy dùng Camera/Zalo quét mã QR Biểu 07, hoặc dán chuỗi QR vào ô bên dưới để xem thử:
+      </p>
+      <textarea id="manualInput" class="manual-input" placeholder="Dán link https://www.dnaplugin.id.vn/qr/#... hoặc chuỗi JSON TT 63/2026 vào đây..."></textarea>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="loadFromManualInput()">🔍 Giải mã &amp; Xem bản đồ</button>
+        <button class="btn btn-copy" onclick="loadDemoLot()">🌲 Xem lô rừng mẫu (Hồ Lắk)</button>
+      </div>
+    </div>
+
+    <!-- GIAO DIỆN HIỂN THỊ LÔ RỪNG -->
+    <div id="viewerWrap" style="display:none;">
+      <div class="map-card">
+        <div id="map"></div>
+        <div class="map-fab-group">
+          <button class="map-fab" id="btnGps" onclick="toggleGps()">📍 Vị trí tôi</button>
+          <button class="map-fab" onclick="fitLotBounds()">🎯 Về lô rừng</button>
+        </div>
+        <div id="gpsBanner" class="gps-banner"></div>
+      </div>
+
+      <div class="card">
+        <div class="lot-header">
+          <div>
+            <div style="font-size:11px; color:#64748B; font-weight:700;">MÃ SỐ RỪNG (BIỂU 07 — TT 63/2026)</div>
+            <div class="msr-code" id="valMsr">---</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="tag tag-rt" id="tagLoai">Rừng trồng</span>
+            <span class="tag tag-geom" id="tagGeom">Polygon</span>
+          </div>
+        </div>
+
+        <div class="actions-grid">
+          <button class="btn btn-primary" onclick="openInDnaMobile()">📲 Mở DNAPlugin</button>
+          <button class="btn btn-kml" onclick="downloadKml()">🌍 Tải KML</button>
+          <button class="btn btn-geo" onclick="downloadGeoJson()">🗺️ Tải GeoJSON</button>
+          <button class="btn btn-gpx" onclick="downloadGpx()">🧭 Tải GPX</button>
+          <a class="btn btn-gmap" id="btnGoogleMaps" href="#" target="_blank" rel="noopener">🚗 Chỉ đường</a>
+          <button class="btn btn-copy" onclick="copyStandardJson()">📋 Copy JSON</button>
+        </div>
+        <div class="notice">
+          💡 <b>Mẹo mở trên ứng dụng GIS khác:</b> Bấm <b>Tải KML</b> (mở bằng Google Earth, GeoCollect, vTools Survey, Locus Map) hoặc <b>Tải GeoJSON / GPX</b> để nạp thẳng vùng Polygon lô rừng vào điện thoại hoặc QGIS.
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="info-table">
+          <tr><th>Chủ quản lý rừng</th><td id="valChu">---</td></tr>
+          <tr><th>Mã định danh chủ rừng</th><td id="valIdChu" class="mono">---</td></tr>
+          <tr><th>Địa danh / Vị trí</th><td id="valViTri">---</td></tr>
+          <tr><th>Diện tích lô rừng</th><td id="valDtich">---</td></tr>
+          <tr><th id="lblTrangThai">Trạng thái / Loài cây</th><td id="valTrangThai">---</td></tr>
+          <tr id="rowNamTrong" style="display:none;"><th>Năm trồng</th><td id="valNamTrong">---</td></tr>
+          <tr><th>Thông tin sử dụng đất</th><td id="valDat">---</td></tr>
+          <tr><th>Tọa độ tâm (WGS 84)</th><td id="valWgs" class="mono">---</td></tr>
+          <tr id="rowVn2000" style="display:none;"><th>Tọa độ tâm (VN-2000)</th><td id="valVn2000" class="mono">---</td></tr>
+          <tr><th>Dữ liệu hình học trong QR</th><td id="valGeomDetail">---</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Được xuất bởi <a href="https://www.dnaplugin.id.vn" target="_blank" rel="noopener">DoanNgocAnPlugin QGIS</a> •
+    Dữ liệu giải mã trực tiếp trên thiết bị (không lưu máy chủ).<br />
+    Mã số rừng không xác lập và không thay thế quyền sử dụng đất của tổ chức, cá nhân.
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    let currentLot = null;
+    let currentRawToken = "";
+    let map = null;
+    let lotLayerGroup = null;
+    let gpsWatchId = null;
+    let gpsMarker = null;
+    let gpsCircle = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, 2600);
+    }
+
+    function escapeXml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    function b64urlToBytes(b64u) {
+      let s = String(b64u || "").replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      const bin = atob(s);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function loadPakoFallback() {
+      if (window.pako) return window.pako;
+      await new Promise((resolve, reject) => {
+        const sc = document.createElement("script");
+        sc.src = "https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako_inflate.min.js";
+        sc.onload = resolve;
+        sc.onerror = reject;
+        document.head.appendChild(sc);
+      });
+      return window.pako;
+    }
+
+    async function inflateZlibBytes(bytes) {
+      if (typeof DecompressionStream !== "undefined") {
+        try {
+          const ds = new DecompressionStream("deflate");
+          const stream = new Blob([bytes]).stream().pipeThrough(ds);
+          const buf = await new Response(stream).arrayBuffer();
+          return new TextDecoder("utf-8").decode(buf);
+        } catch (e) {
+          // Thử fallback pako bên dưới
+        }
+      }
+      const pako = await loadPakoFallback();
+      return pako.inflate(bytes, { to: "string" });
+    }
+
+    function deltaDecodeRing(arr, scale) {
+      if (!Array.isArray(arr) || arr.length < 2) return [];
+      const pts = [];
+      let la = Number(arr[0]) || 0;
+      let lo = Number(arr[1]) || 0;
+      pts.push([la / scale, lo / scale]);
+      for (let i = 2; i < arr.length - 1; i += 2) {
+        la += Number(arr[i]) || 0;
+        lo += Number(arr[i + 1]) || 0;
+        pts.push([la / scale, lo / scale]);
+      }
+      if (pts.length >= 3) {
+        const f = pts[0], l = pts[pts.length - 1];
+        if (f[0] !== l[0] || f[1] !== l[1]) pts.push([f[0], f[1]]);
+      }
+      return pts;
+    }
+
+    function normalizeDecodedObject(obj) {
+      if (!obj || typeof obj !== "object") return null;
+
+      // Schema nén v1 (Smart URL)
+      if (obj.v === 1 && obj.id) {
+        let poly = [];
+        if (Array.isArray(obj.p6) && obj.p6.length >= 6) poly = deltaDecodeRing(obj.p6, 1000000);
+        else if (Array.isArray(obj.p5) && obj.p5.length >= 6) poly = deltaDecodeRing(obj.p5, 100000);
+
+        let centroid = (Array.isArray(obj.c) && obj.c.length >= 2) ? [Number(obj.c[0]), Number(obj.c[1])] : [0, 0];
+        if ((!centroid[0] && !centroid[1]) && poly.length >= 3) {
+          const n = poly.length - 1;
+          let sla = 0, slo = 0;
+          for (let i = 0; i < n; i++) { sla += poly[i][0]; slo += poly[i][1]; }
+          centroid = [sla / n, slo / n];
+        }
+        return {
+          ma_so_rung: String(obj.id || ""),
+          loai: String(obj.loai || (String(obj.id).startsWith("RT.") ? "RT" : "RTN")),
+          chu_quan_ly: String(obj.chu || ""),
+          ma_dinh_danh_chu: String(obj.idchu || ""),
+          xa: String(obj.xa || ""),
+          tk: String(obj.tk || ""),
+          khoanh: String(obj.k || ""),
+          lo: String(obj.lo || ""),
+          su_dung_dat: String(obj.dat || ""),
+          dtich: Number(obj.dt || 0),
+          trang_thai: String(obj.tt || ""),
+          nam_trong: Number(obj.nt || 0),
+          ktt: String(obj.ktt || ""),
+          truc: String(obj.truc || "xy_en"),
+          centroid: centroid,
+          centroid_xy: (Array.isArray(obj.cxy) && obj.cxy.length >= 2) ? [Number(obj.cxy[0]), Number(obj.cxy[1])] : null,
+          polygon: poly,
+          so_dinh_goc: obj.sg ? Number(obj.sg) : (poly.length > 1 ? poly.length - 1 : 0)
+        };
+      }
+
+      // Schema JSON thuần TT 63/2026
+      if (obj.ma_so_rung) {
+        const vt = obj.vi_tri || {};
+        const td = obj.toa_do_dia_ly || {};
+        const vn = obj.toa_do_vn2000 || {};
+        let poly = [];
+        let centroid = [0, 0];
+        if (td.loai === "ranh_gioi_polygon" && Array.isArray(td.toa_do)) {
+          poly = td.toa_do.map(p => [Number(p[0]), Number(p[1])]);
+          if (poly.length >= 3) {
+            const f = poly[0], l = poly[poly.length - 1];
+            if (f[0] !== l[0] || f[1] !== l[1]) poly.push([f[0], f[1]]);
+            const n = poly.length - 1;
+            let sla = 0, slo = 0;
+            for (let i = 0; i < n; i++) { sla += poly[i][0]; slo += poly[i][1]; }
+            centroid = [sla / n, slo / n];
+          }
+        } else if (Array.isArray(td.tam) && td.tam.length >= 2) {
+          centroid = [Number(td.tam[0]), Number(td.tam[1])];
+        }
+        const loai = (obj.loai_cay || String(obj.ma_so_rung).startsWith("RT.")) ? "RT" : "RTN";
+        return {
+          ma_so_rung: String(obj.ma_so_rung),
+          loai: loai,
+          chu_quan_ly: String(obj.chu_quan_ly || ""),
+          ma_dinh_danh_chu: String(obj.ma_dinh_danh_chu || ""),
+          xa: String(vt.xa || obj.xa || ""),
+          tk: String(vt.tk || ""),
+          khoanh: String(vt.khoanh || ""),
+          lo: String(vt.lo || ""),
+          su_dung_dat: String(obj.su_dung_dat || ""),
+          dtich: Number(obj.dien_tich_ha || 0),
+          trang_thai: String(loai === "RT" ? (obj.loai_cay || "") : (obj.trang_thai || "")),
+          nam_trong: Number(obj.nam_trong || 0),
+          ktt: String(vn.ktt || ""),
+          truc: String(vn.truc || "xy_en"),
+          centroid: centroid,
+          centroid_xy: (Array.isArray(vn.tam) && vn.tam.length >= 2) ? [Number(vn.tam[0]), Number(vn.tam[1])] : null,
+          polygon: poly,
+          so_dinh_goc: td.so_dinh_goc ? Number(td.so_dinh_goc) : (poly.length > 1 ? poly.length - 1 : 0)
+        };
+      }
+      return null;
+    }
+
+    async function decodeRawInput(rawInput) {
+      const s = String(rawInput || "").trim();
+      if (!s) return null;
+
+      let token = "";
+      if (s.includes("#")) {
+        token = s.split("#")[1].trim();
+      } else if (s.startsWith("DNAQR:")) {
+        token = s.slice(6).trim();
+      } else if (!s.startsWith("{") && /^[A-Za-z0-9_-]{20,}$/.test(s)) {
+        token = s;
+      }
+
+      if (token) {
+        currentRawToken = token;
+        const bytes = b64urlToBytes(token);
+        const jsonText = await inflateZlibBytes(bytes);
+        return normalizeDecodedObject(JSON.parse(jsonText));
+      }
+
+      if (s.startsWith("{")) {
+        currentRawToken = "";
+        return normalizeDecodedObject(JSON.parse(s));
+      }
+      return null;
+    }
+
+    function initMapIfNeeded() {
+      if (map) return;
+      const googleSat = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
+        maxZoom: 20, attribution: "Google Hybrid"
+      });
+      const esriSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19, attribution: "Esri Imagery"
+      });
+      const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: "OpenStreetMap"
+      });
+
+      map = L.map("map", { center: [12.41, 108.17], zoom: 14, layers: [googleSat] });
+      L.control.layers({
+        "🛰️ Google Vệ tinh": googleSat,
+        "🌍 Esri Vệ tinh": esriSat,
+        "🗺️ OpenStreetMap": osm
+      }, null, { position: "topright" }).addTo(map);
+      lotLayerGroup = L.featureGroup().addTo(map);
+    }
+
+    function renderLot(lot) {
+      currentLot = lot;
+      document.getElementById("emptyState").style.display = "none";
+      document.getElementById("viewerWrap").style.display = "block";
+      initMapIfNeeded();
+
+      document.getElementById("valMsr").textContent = lot.ma_so_rung || "---";
+      const isRT = lot.loai === "RT";
+      const tagLoai = document.getElementById("tagLoai");
+      tagLoai.textContent = isRT ? "🌱 Rừng trồng (RT)" : "🌳 Rừng tự nhiên (RTN)";
+      tagLoai.className = "tag " + (isRT ? "tag-rt" : "tag-rtn");
+
+      const hasPoly = lot.polygon && lot.polygon.length >= 3;
+      const nVerts = hasPoly ? (lot.polygon.length - 1) : 0;
+      document.getElementById("tagGeom").textContent = hasPoly ? ("📐 Polygon (" + nVerts + " đỉnh)") : "📍 Điểm tâm lô";
+      document.getElementById("hdrBadge").textContent = lot.dtich.toFixed(2) + " ha";
+
+      document.getElementById("valChu").textContent = lot.chu_quan_ly || "---";
+      document.getElementById("valIdChu").textContent = lot.ma_dinh_danh_chu || "---";
+      const posParts = [];
+      if (lot.xa) posParts.push("Xã " + lot.xa);
+      posParts.push("TK " + (lot.tk || "-") + " • Khoảnh " + (lot.khoanh || "-") + " • Lô " + (lot.lo || "-"));
+      document.getElementById("valViTri").textContent = posParts.join(" — ");
+      document.getElementById("valDtich").textContent = lot.dtich.toFixed(2) + " ha";
+      document.getElementById("lblTrangThai").textContent = isRT ? "Loài cây trồng" : "Trạng thái rừng (PL V)";
+      document.getElementById("valTrangThai").textContent = lot.trang_thai || "---";
+
+      const rowNt = document.getElementById("rowNamTrong");
+      if (isRT && lot.nam_trong > 1900) {
+        rowNt.style.display = "";
+        document.getElementById("valNamTrong").textContent = String(lot.nam_trong);
+      } else {
+        rowNt.style.display = "none";
+      }
+
+      document.getElementById("valDat").textContent = lot.su_dung_dat || "---";
+      const [lat, lon] = lot.centroid;
+      document.getElementById("valWgs").textContent = lat.toFixed(6) + ", " + lon.toFixed(6);
+
+      const rowVn = document.getElementById("rowVn2000");
+      if (lot.centroid_xy && lot.centroid_xy.length >= 2) {
+        rowVn.style.display = "";
+        const kttInfo = lot.ktt ? (" (KTT " + lot.ktt + ")") : "";
+        document.getElementById("valVn2000").textContent =
+          "X: " + lot.centroid_xy[0].toLocaleString("vi-VN") + " | Y: " + lot.centroid_xy[1].toLocaleString("vi-VN") + kttInfo;
+      } else {
+        rowVn.style.display = "none";
+      }
+
+      document.getElementById("valGeomDetail").textContent = hasPoly
+        ? ("Đa giác khép kín " + nVerts + " đỉnh" + (lot.so_dinh_goc > nVerts ? (" (tối ưu từ " + lot.so_dinh_goc + " đỉnh gốc)") : " (nguyên vẹn)"))
+        : "Tọa độ điểm tâm lô (< 4 ha)";
+
+      document.getElementById("btnGoogleMaps").href =
+        "https://www.google.com/maps/search/?api=1&query=" + lat.toFixed(6) + "," + lon.toFixed(6);
+
+      // Vẽ lên bản đồ
+      lotLayerGroup.clearLayers();
+      const popupHtml =
+        "<b>" + escapeXml(lot.ma_so_rung) + "</b><br/>" +
+        escapeXml(lot.chu_quan_ly) + "<br/>" +
+        "TK " + escapeXml(lot.tk) + " / K " + escapeXml(lot.khoanh) + " / Lô " + escapeXml(lot.lo) +
+        " • <b>" + lot.dtich.toFixed(2) + " ha</b>";
+
+      if (hasPoly) {
+        const polyLayer = L.polygon(lot.polygon, {
+          color: "#FACC15",
+          weight: 3,
+          fillColor: "#22C55E",
+          fillOpacity: 0.30
+        }).bindPopup(popupHtml);
+        lotLayerGroup.addLayer(polyLayer);
+      }
+      const centerPin = L.circleMarker([lat, lon], {
+        radius: 6, color: "#FFFFFF", weight: 2, fillColor: "#EF4444", fillOpacity: 1
+      }).bindPopup(popupHtml);
+      lotLayerGroup.addLayer(centerPin);
+
+      setTimeout(() => {
+        map.invalidateSize();
+        fitLotBounds();
+      }, 80);
+    }
+
+    function fitLotBounds() {
+      if (!map || !lotLayerGroup || !currentLot) return;
+      if (currentLot.polygon && currentLot.polygon.length >= 3) {
+        map.fitBounds(lotLayerGroup.getBounds(), { padding: [26, 26], maxZoom: 18 });
+      } else {
+        map.setView(currentLot.centroid, 16);
+      }
+    }
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function toggleGps() {
+      const btn = document.getElementById("btnGps");
+      const banner = document.getElementById("gpsBanner");
+      if (gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+        gpsWatchId = null;
+        btn.classList.remove("active");
+        btn.textContent = "📍 Vị trí tôi";
+        banner.style.display = "none";
+        if (gpsMarker) { map.removeLayer(gpsMarker); gpsMarker = null; }
+        if (gpsCircle) { map.removeLayer(gpsCircle); gpsCircle = null; }
+        return;
+      }
+      if (!navigator.geolocation) {
+        showToast("Trình duyệt không hỗ trợ GPS.");
+        return;
+      }
+      btn.classList.add("active");
+      btn.textContent = "📡 Đang định vị...";
+      gpsWatchId = navigator.geolocation.watchPosition(
+        pos => {
+          const { latitude, longitude, accuracy } = pos.coords;
+          if (!gpsMarker) {
+            gpsMarker = L.circleMarker([latitude, longitude], {
+              radius: 7, color: "#fff", weight: 2.5, fillColor: "#0284C7", fillOpacity: 1
+            }).addTo(map);
+            gpsCircle = L.circle([latitude, longitude], {
+              radius: accuracy, color: "#38BDF8", weight: 1, fillOpacity: 0.15
+            }).addTo(map);
+          } else {
+            gpsMarker.setLatLng([latitude, longitude]);
+            gpsCircle.setLatLng([latitude, longitude]).setRadius(accuracy);
+          }
+          btn.textContent = "📡 Đang bật GPS";
+          const dist = currentLot ? haversineMeters(latitude, longitude, currentLot.centroid[0], currentLot.centroid[1]) : 0;
+          const distTxt = dist >= 1000 ? (dist / 1000).toFixed(2) + " km" : Math.round(dist) + " m";
+          banner.style.display = "block";
+          banner.textContent = "📡 GPS của bạn: " + latitude.toFixed(6) + ", " + longitude.toFixed(6) +
+            " (±" + Math.round(accuracy) + "m) • Cách tâm lô: " + distTxt;
+        },
+        err => {
+          showToast("Không lấy được GPS: " + err.message);
+          toggleGps();
+        },
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+      );
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+    }
+
+    function safeFileBase() {
+      return (currentLot && currentLot.ma_so_rung ? currentLot.ma_so_rung : "LoRung_QR").replace(/[^A-Za-z0-9._-]+/g, "_");
+    }
+
+    function downloadKml() {
+      if (!currentLot) return;
+      const lot = currentLot;
+      const hasPoly = lot.polygon && lot.polygon.length >= 3;
+      const coordsKml = hasPoly
+        ? lot.polygon.map(p => p[1].toFixed(6) + "," + p[0].toFixed(6) + ",0").join(" ")
+        : "";
+      const [clat, clon] = lot.centroid;
+      const extData = [
+        ["MaSoRung", lot.ma_so_rung],
+        ["LoaiRung", lot.loai === "RT" ? "Rừng trồng" : "Rừng tự nhiên"],
+        ["ChuQuanLy", lot.chu_quan_ly],
+        ["MaDinhDanhChu", lot.ma_dinh_danh_chu],
+        ["Xa", lot.xa],
+        ["TieuKhu", lot.tk],
+        ["Khoanh", lot.khoanh],
+        ["Lo", lot.lo],
+        ["DienTich_ha", lot.dtich.toFixed(2)],
+        ["TrangThai_LoaiCay", lot.trang_thai],
+        ["NamTrong", lot.nam_trong > 1900 ? String(lot.nam_trong) : ""],
+        ["SuDungDat", lot.su_dung_dat],
+        ["KTT_VN2000", lot.ktt]
+      ].map(([k, v]) => `        <Data name="${escapeXml(k)}"><value>${escapeXml(v)}</value></Data>`).join("\n");
+
+      const geomXml = hasPoly
+        ? `<MultiGeometry>
+          <Polygon><outerBoundaryIs><LinearRing><coordinates>${coordsKml}</coordinates></LinearRing></outerBoundaryIs></Polygon>
+          <Point><coordinates>${clon.toFixed(6)},${clat.toFixed(6)},0</coordinates></Point>
+        </MultiGeometry>`
+        : `<Point><coordinates>${clon.toFixed(6)},${clat.toFixed(6)},0</coordinates></Point>`;
+
+      const kml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>${escapeXml(lot.ma_so_rung)}</name>
+    <Style id="forestLotStyle">
+      <LineStyle><color>ff15ccfa</color><width>3</width></LineStyle>
+      <PolyStyle><color>555ec522</color></PolyStyle>
+    </Style>
+    <Placemark>
+      <name>${escapeXml(lot.ma_so_rung)} (${lot.dtich.toFixed(2)} ha)</name>
+      <description>${escapeXml(lot.chu_quan_ly)} — TK ${escapeXml(lot.tk)} / K ${escapeXml(lot.khoanh)} / Lô ${escapeXml(lot.lo)}</description>
+      <styleUrl>#forestLotStyle</styleUrl>
+      <ExtendedData>
+${extData}
+      </ExtendedData>
+      ${geomXml}
+    </Placemark>
+  </Document>
+</kml>`;
+      triggerDownload(safeFileBase() + ".kml", kml, "application/vnd.google-earth.kml+xml;charset=utf-8");
+      showToast("Đã tải file KML (mở bằng Google Earth / app GIS)!");
+    }
+
+    function downloadGeoJson() {
+      if (!currentLot) return;
+      const lot = currentLot;
+      const hasPoly = lot.polygon && lot.polygon.length >= 3;
+      const props = {
+        masorung: lot.ma_so_rung,
+        loairung: lot.loai === "RT" ? "Rừng trồng" : "Rừng tự nhiên",
+        churung: lot.chu_quan_ly,
+        madinhdanh: lot.ma_dinh_danh_chu,
+        xa: lot.xa,
+        tk: lot.tk,
+        khoanh: lot.khoanh,
+        lo: lot.lo,
+        dtich: Number(lot.dtich.toFixed(2)),
+        ldlr_loai: lot.trang_thai,
+        namtr: lot.nam_trong > 1900 ? lot.nam_trong : null,
+        sudungdat: lot.su_dung_dat,
+        ktt_vn2000: lot.ktt,
+        x_vn2000: lot.centroid_xy ? lot.centroid_xy[0] : null,
+        y_vn2000: lot.centroid_xy ? lot.centroid_xy[1] : null
+      };
+      const feature = {
+        type: "Feature",
+        properties: props,
+        geometry: hasPoly
+          ? { type: "Polygon", coordinates: [lot.polygon.map(p => [Number(p[1].toFixed(6)), Number(p[0].toFixed(6))])] }
+          : { type: "Point", coordinates: [Number(lot.centroid[1].toFixed(6)), Number(lot.centroid[0].toFixed(6))] }
+      };
+      const fc = { type: "FeatureCollection", name: lot.ma_so_rung, features: [feature] };
+      triggerDownload(safeFileBase() + ".geojson", JSON.stringify(fc, null, 2), "application/geo+json;charset=utf-8");
+      showToast("Đã tải file GeoJSON chuẩn quốc tế!");
+    }
+
+    function downloadGpx() {
+      if (!currentLot) return;
+      const lot = currentLot;
+      const [clat, clon] = lot.centroid;
+      const trkpts = (lot.polygon || []).map(p =>
+        `      <trkpt lat="${p[0].toFixed(6)}" lon="${p[1].toFixed(6)}"></trkpt>`
+      ).join("\n");
+      const trkXml = trkpts
+        ? `\n  <trk>\n    <name>${escapeXml(lot.ma_so_rung)}</name>\n    <trkseg>\n${trkpts}\n    </trkseg>\n  </trk>`
+        : "";
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="DoanNgocAnPlugin" xmlns="http://www.topografix.com/GPX/1/1">
+  <wpt lat="${clat.toFixed(6)}" lon="${clon.toFixed(6)}">
+    <name>${escapeXml(lot.ma_so_rung)}</name>
+    <desc>${escapeXml(lot.chu_quan_ly)} | TK ${escapeXml(lot.tk)}/K ${escapeXml(lot.khoanh)}/Lô ${escapeXml(lot.lo)} | ${lot.dtich.toFixed(2)} ha</desc>
+  </wpt>${trkXml}
+</gpx>`;
+      triggerDownload(safeFileBase() + ".gpx", gpx, "application/gpx+xml;charset=utf-8");
+      showToast("Đã tải file GPX (mở trên Garmin / app GPS)!");
+    }
+
+    function openInDnaMobile() {
+      if (!currentLot) return;
+      const payload = currentRawToken || location.hash.replace(/^#/, "");
+      const deepLink = "dnaplugin://qr?d=" + encodeURIComponent(payload);
+      window.location.href = deepLink;
+      setTimeout(() => {
+        showToast("Nếu chưa cài DNAPlugin Mobile, hãy tải KML/GeoJSON hoặc cài từ Google Play.");
+      }, 1200);
+    }
+
+    function copyStandardJson() {
+      if (!currentLot) return;
+      const lot = currentLot;
+      const out = {
+        ma_so_rung: lot.ma_so_rung,
+        chu_quan_ly: lot.chu_quan_ly,
+        ma_dinh_danh_chu: lot.ma_dinh_danh_chu,
+        vi_tri: { xa: lot.xa, tk: lot.tk, khoanh: lot.khoanh, lo: lot.lo },
+        su_dung_dat: lot.su_dung_dat,
+        dien_tich_ha: Number(lot.dtich.toFixed(2)),
+        toa_do_dia_ly: (lot.polygon && lot.polygon.length >= 3)
+          ? { loai: "ranh_gioi_polygon", tam: lot.centroid, toa_do: lot.polygon }
+          : { loai: "tam_lo", tam: lot.centroid }
+      };
+      if (lot.loai === "RT") {
+        out.loai_cay = lot.trang_thai;
+        if (lot.nam_trong > 1900) out.nam_trong = lot.nam_trong;
+      } else {
+        out.trang_thai = lot.trang_thai;
+      }
+      if (lot.centroid_xy) {
+        out.toa_do_vn2000 = { ktt: lot.ktt, tam: lot.centroid_xy };
+      }
+      const txt = JSON.stringify(out, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Đã sao chép JSON chuẩn TT 63/2026!"));
+      } else {
+        prompt("Sao chép dữ liệu JSON:", txt);
+      }
+    }
+
+    async function loadFromManualInput() {
+      const val = document.getElementById("manualInput").value.trim();
+      if (!val) { showToast("Vui lòng dán đường dẫn QR hoặc JSON trước!"); return; }
+      try {
+        const lot = await decodeRawInput(val);
+        if (!lot) throw new Error("Định dạng không hợp lệ");
+        renderLot(lot);
+      } catch (e) {
+        showToast("Không giải mã được chuỗi này: " + e.message);
+      }
+    }
+
+    function loadDemoLot() {
+      renderLot({
+        ma_so_rung: "RTN.66.24547.2027-000001",
+        loai: "RTN",
+        chu_quan_ly: "Ban QLR LSVHMT Hồ Lắk",
+        ma_dinh_danh_chu: "24547",
+        xa: "Liên Sơn Lắk",
+        tk: "1337",
+        khoanh: "2",
+        lo: "15",
+        su_dung_dat: "Không có tranh chấp",
+        dtich: 12.45,
+        trang_thai: "TXB",
+        nam_trong: 0,
+        ktt: "108°30'",
+        truc: "xy_en",
+        centroid: [12.4125, 108.1765],
+        centroid_xy: [464820.5, 1372185.2],
+        polygon: [
+          [12.4142, 108.1745],
+          [12.4145, 108.1782],
+          [12.4112, 108.1788],
+          [12.4106, 108.1751],
+          [12.4126, 108.1740],
+          [12.4142, 108.1745]
+        ],
+        so_dinh_goc: 5
+      });
+    }
+
+    async function bootstrap() {
+      const hash = (location.hash || "").replace(/^#/, "").trim();
+      const qs = new URLSearchParams(location.search);
+      const qd = qs.get("d") || "";
+      const raw = hash || qd;
+      if (!raw) {
+        document.getElementById("emptyState").style.display = "block";
+        return;
+      }
+      try {
+        const lot = await decodeRawInput(raw);
+        if (!lot) throw new Error("Dữ liệu QR trống hoặc sai cấu trúc");
+        renderLot(lot);
+      } catch (e) {
+        document.getElementById("emptyState").style.display = "block";
+        document.getElementById("manualInput").value = location.href;
+        showToast("Lỗi giải mã QR: " + e.message);
+      }
+    }
+
+    window.addEventListener("hashchange", bootstrap);
+    bootstrap();
+  </script>
+</body>
+</html>
