@@ -47,9 +47,10 @@
         }
         .pro-card-header-vip {
             background:
-                radial-gradient(circle at 15% 20%, rgba(250, 204, 21, 0.28) 0%, transparent 45%),
-                radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
-                linear-gradient(135deg, #1A1205 0%, #3B2808 48%, #0F2922 100%) !important;
+                radial-gradient(circle at 18% 18%, rgba(255, 253, 240, 0.34) 0%, transparent 42%),
+                radial-gradient(circle at 85% 22%, rgba(186, 230, 253, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 50% 95%, rgba(245, 224, 163, 0.22) 0%, transparent 50%),
+                linear-gradient(135deg, #111827 0%, #1F2937 46%, #2C2A24 100%) !important;
         }
 
         @keyframes float-shine {
@@ -78,81 +79,155 @@
         }
         .float-slow { animation: badge-float 3.2s ease-in-out infinite; }
 
-        /* =========================================================
-           HIỆU ỨNG ĐẶC BIỆT CHO GÓI ĐẶC QUYỀN VIP (ĐỔI MÁY LINH HOẠT)
-           ========================================================= */
-        @keyframes vip-auto-sheen {
-            0% { transform: translateX(-150%) skewX(-22deg); }
-            28%, 100% { transform: translateX(260%) skewX(-22deg); }
+        /* ==============================================================
+           HIỆU ỨNG VÀNG TRẮNG ÁNH KIM CƯƠNG CHO GÓI ĐẶC QUYỀN VIP
+           ============================================================== */
+        @keyframes diamond-sheen {
+            0% { transform: translateX(-160%) skewX(-24deg); }
+            30%, 100% { transform: translateX(270%) skewX(-24deg); }
         }
-        @keyframes vip-aura-pulse {
-            0%, 100% { box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.55), 0 8px 24px rgba(245, 158, 11, 0.24); }
-            50% { box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.95), 0 12px 32px rgba(250, 204, 21, 0.45); }
+        @keyframes diamond-aura {
+            0%, 100% {
+                box-shadow:
+                    0 0 0 1.5px rgba(255, 251, 235, 0.85),
+                    0 0 18px rgba(186, 230, 253, 0.38),
+                    0 10px 26px rgba(15, 23, 42, 0.28);
+            }
+            50% {
+                box-shadow:
+                    0 0 0 2.5px rgba(255, 255, 255, 1),
+                    0 0 28px rgba(254, 243, 199, 0.75),
+                    0 0 42px rgba(125, 211, 252, 0.45);
+            }
         }
-        @keyframes vip-text-shimmer {
+        @keyframes diamond-text-flow {
             0% { background-position: 0% 50%; }
-            100% { background-position: 200% 50%; }
+            100% { background-position: 220% 50%; }
+        }
+        @keyframes diamond-twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.25) rotate(22deg); }
         }
 
-        /* Thẻ VIP bên cột trái */
+        .diamond-sparkle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 15;
+            animation: diamond-twinkle 2.4s ease-in-out infinite;
+        }
+        .diamond-sparkle-delay {
+            animation-delay: 1.1s;
+        }
+
+        /* Thẻ VIP bên cột trái (Vàng trắng bạch kim ánh kim cương nổi bật trên nền xanh đậm) */
         .vip-card-special {
             position: relative;
             overflow: hidden;
             background:
-                radial-gradient(circle at 92% 10%, rgba(250, 204, 21, 0.30) 0%, transparent 48%),
-                radial-gradient(circle at 10% 92%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
-                linear-gradient(135deg, #1E1607 0%, #3A2A0B 48%, #0E2B25 100%) !important;
-            border: 1.5px solid rgba(250, 204, 21, 0.72) !important;
-            animation: vip-aura-pulse 3s ease-in-out infinite;
+                radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.95) 0%, transparent 42%),
+                radial-gradient(circle at 12% 88%, rgba(186, 230, 253, 0.55) 0%, transparent 48%),
+                radial-gradient(circle at 50% 45%, rgba(254, 243, 199, 0.55) 0%, transparent 60%),
+                linear-gradient(135deg, #FFFFFF 0%, #FAF5E4 26%, #EDF6FC 54%, #FFFDF5 78%, #E5E7EB 100%) !important;
+            border: 1.8px solid rgba(255, 255, 255, 0.92) !important;
+            animation: diamond-aura 3.2s ease-in-out infinite;
         }
         .vip-card-special::before {
             content: "";
             position: absolute;
             top: 0; left: 0;
-            width: 48%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.24), transparent);
-            transform: translateX(-150%) skewX(-22deg);
-            animation: vip-auto-sheen 4.2s ease-in-out infinite;
+            width: 52%; height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.18) 25%,
+                rgba(255, 255, 255, 0.85) 50%,
+                rgba(186, 230, 253, 0.45) 70%,
+                transparent 100%
+            );
+            transform: translateX(-160%) skewX(-24deg);
+            animation: diamond-sheen 3.8s ease-in-out infinite;
             pointer-events: none;
+            z-index: 5;
+        }
+        .vip-card-special::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(125deg, transparent 46%, rgba(255,255,255,0.45) 50%, transparent 54%),
+                linear-gradient(55deg, transparent 47%, rgba(186,230,253,0.22) 50%, transparent 53%);
+            pointer-events: none;
+            z-index: 1;
         }
         .vip-card-special:hover {
             transform: translateY(-2px);
         }
         .vip-card-special.plan-card-active {
-            border-color: #FEF08A !important;
-            box-shadow: 0 0 0 2px #FACC15, 0 14px 34px rgba(250, 204, 21, 0.42) !important;
+            border-color: #FFFFFF !important;
+            box-shadow:
+                0 0 0 2.5px #FFFFFF,
+                0 0 26px rgba(254, 243, 199, 0.85),
+                0 0 42px rgba(125, 211, 252, 0.55) !important;
         }
 
         /* Nút VIP trong khung chọn bên cột phải */
         .vip-btn-special {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(135deg, #1C1507 0%, #382809 55%, #113128 100%) !important;
-            border-color: #EAB308 !important;
-            box-shadow: 0 6px 18px rgba(234, 179, 8, 0.25);
+            background:
+                radial-gradient(circle at 88% 15%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+                radial-gradient(circle at 15% 88%, rgba(186, 230, 253, 0.50) 0%, transparent 52%),
+                linear-gradient(135deg, #FFFFFF 0%, #FBF5E3 35%, #ECF6FC 68%, #F8FAFC 100%) !important;
+            border-color: #CBD5E1 !important;
+            box-shadow:
+                0 0 0 1px rgba(245, 215, 130, 0.6),
+                0 6px 18px rgba(148, 163, 184, 0.30);
         }
         .vip-btn-special::before {
             content: "";
             position: absolute;
             top: 0; left: 0;
-            width: 50%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.25), transparent);
-            transform: translateX(-150%) skewX(-22deg);
-            animation: vip-auto-sheen 4.5s ease-in-out infinite;
+            width: 55%; height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.85),
+                rgba(186, 230, 253, 0.45),
+                transparent
+            );
+            transform: translateX(-160%) skewX(-24deg);
+            animation: diamond-sheen 4s ease-in-out infinite;
             pointer-events: none;
+            z-index: 5;
         }
         .vip-btn-special.plan-btn-active {
-            border-color: #FACC15 !important;
-            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.65), 0 10px 24px rgba(217, 119, 6, 0.35) !important;
+            border-color: #94A3B8 !important;
+            box-shadow:
+                0 0 0 2px #FDE68A,
+                0 0 18px rgba(125, 211, 252, 0.48),
+                0 8px 20px rgba(15, 23, 42, 0.16) !important;
         }
 
-        .vip-price-shimmer {
-            background: linear-gradient(90deg, #FDE047, #FFFFFF, #F59E0B, #FEF08A, #FDE047);
-            background-size: 200% auto;
+        /* Chữ giá ánh kim trên nền sáng vàng trắng */
+        .diamond-price-dark {
+            background: linear-gradient(90deg, #0F172A 0%, #92400E 24%, #0284C7 48%, #475569 72%, #0F172A 100%);
+            background-size: 220% auto;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: vip-text-shimmer 3.2s linear infinite;
+            animation: diamond-text-flow 3.4s linear infinite;
+            filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
+        }
+
+        /* Chữ giá vàng trắng ánh kim cương trên nền tối */
+        .diamond-price-light {
+            background: linear-gradient(90deg, #FFFFFF 0%, #FEF3C7 22%, #BAE6FD 46%, #FFFFFF 68%, #FDE68A 88%, #FFFFFF 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: diamond-text-flow 2.8s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(186, 230, 253, 0.55));
         }
 
         #qr-canvas {
@@ -305,24 +380,28 @@
                         <span class="mt-3 text-[11px] font-bold text-emerald-300">🔒 Dùng trọn đời • Cố định 1 máy</span>
                     </button>
 
-                    <!-- Thẻ Gói ĐẶC QUYỀN VIP (Nổi bật đặc biệt + hiệu ứng ánh kim) -->
+                    <!-- Thẻ Gói ĐẶC QUYỀN VIP (Vàng trắng ánh kim cương) -->
                     <button type="button" data-plan-select="flexible"
                         class="showcase-plan-card vip-card-special text-left rounded-2xl p-4 transition-all flex flex-col justify-between relative">
+                        <!-- Sao kim cương lấp lánh -->
+                        <svg class="diamond-sparkle w-4 h-4 top-2.5 right-16 text-sky-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>
+                        <svg class="diamond-sparkle diamond-sparkle-delay w-3 h-3 bottom-8 right-3 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>
+
                         <div class="relative z-10">
                             <div class="flex items-center justify-between gap-1.5 mb-2">
-                                <span class="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-[#FDE047]">
-                                    👑 ĐẶC QUYỀN VIP
+                                <span class="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-slate-900">
+                                    💎 ĐẶC QUYỀN VIP
                                 </span>
-                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-[#FACC15] to-amber-500 text-[#1A1205] shadow">
+                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-slate-900 via-slate-700 to-slate-900 text-[#FEF3C7] border border-amber-200/70 shadow-sm">
                                     ĐỔI MÁY
                                 </span>
                             </div>
-                            <p class="text-2xl font-black font-mono tracking-wider vip-price-shimmer leading-none">xxxxxx?</p>
-                            <p class="text-[11px] font-bold text-amber-200/95 mt-1.5">
+                            <p class="text-[22px] font-black font-mono tracking-wide diamond-price-dark leading-none">x.xxx.xxx?</p>
+                            <p class="text-[11px] font-bold text-slate-700 mt-1.5">
                                 Trọn đời • Đổi máy linh hoạt (2 lần/năm)
                             </p>
                         </div>
-                        <span class="relative z-10 mt-3 inline-flex items-center gap-1 text-[11px] font-extrabold text-cyan-200">
+                        <span class="relative z-10 mt-3 inline-flex items-center gap-1 text-[11px] font-extrabold text-sky-800">
                             💬 Liên hệ tác giả để được báo giá →
                         </span>
                     </button>
@@ -445,9 +524,10 @@
 
                                 <button type="button" data-plan-select="flexible"
                                     class="form-plan-btn vip-btn-special relative rounded-xl border-2 px-2.5 py-2.5 text-center transition-all">
-                                    <span class="relative z-10 inline-block bg-gradient-to-r from-[#FACC15] to-amber-400 text-[#1A1205] text-[9px] font-black px-2 py-0.5 rounded-full shadow-sm mb-0.5">👑 ĐẶC QUYỀN VIP</span>
-                                    <div class="relative z-10 text-sm font-black font-mono tracking-wider vip-price-shimmer">x.xxx.xxx?</div>
-                                    <div class="relative z-10 text-[10px] font-bold text-amber-200/95">Đổi máy • Báo giá</div>
+                                    <svg class="diamond-sparkle w-3 h-3 top-1.5 right-1.5 text-sky-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>
+                                    <span class="relative z-10 inline-block bg-gradient-to-r from-slate-900 via-slate-700 to-slate-900 text-[#FEF3C7] text-[9px] font-black px-2 py-0.5 rounded-full border border-amber-200/70 shadow-sm mb-0.5">💎 ĐẶC QUYỀN VIP</span>
+                                    <div class="relative z-10 text-sm font-black font-mono tracking-wide diamond-price-dark">x.xxx.xxx?</div>
+                                    <div class="relative z-10 text-[10px] font-bold text-slate-600">Đổi máy • Báo giá</div>
                                 </button>
                             </div>
                         </div>
@@ -514,42 +594,42 @@
                             </p>
                         </div>
 
-                        <!-- KHỐI GÓI ĐẶC QUYỀN VIP (LIÊN HỆ TÁC GIẢ BÁO GIÁ QUA ZALO) -->
+                        <!-- KHỐI GÓI ĐẶC QUYỀN VIP (VÀNG TRẮNG ÁNH KIM CƯƠNG • LIÊN HỆ BÁO GIÁ) -->
                         <div id="flexible-plan-box" class="hidden-step space-y-4 pt-1">
                             <div class="flex items-center justify-center gap-2">
-                                <span class="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300"></span>
-                                <p class="font-black text-amber-700 text-xs uppercase tracking-wider">👑 Gói Đặc Quyền VIP</p>
-                                <span class="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300"></span>
+                                <span class="h-px flex-1 bg-gradient-to-r from-transparent to-slate-300"></span>
+                                <p class="font-black text-slate-700 text-xs uppercase tracking-wider">💎 Gói Đặc Quyền VIP</p>
+                                <span class="h-px flex-1 bg-gradient-to-l from-transparent to-slate-300"></span>
                             </div>
 
-                            <div class="rounded-2xl p-5 border-2 border-amber-300/90 bg-gradient-to-br from-[#FFFBEB] via-amber-50/70 to-emerald-50/70 text-left space-y-3.5 shadow-inner relative overflow-hidden">
+                            <div class="rounded-2xl p-5 border-2 border-slate-200 bg-gradient-to-br from-white via-[#FAF7ED] to-[#EDF6FC] text-left space-y-3.5 shadow-[0_8px_24px_rgba(148,163,184,0.18)] relative overflow-hidden">
                                 <div class="flex items-start gap-3">
-                                    <div class="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-[#1C1507] to-[#3A2A0B] text-[#FACC15] border border-amber-400/60 flex items-center justify-center text-xl shadow-md">
-                                        👑
+                                    <div class="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-slate-900 via-slate-700 to-slate-900 text-[#FEF3C7] border border-amber-200/80 flex items-center justify-center text-xl shadow-md">
+                                        💎
                                     </div>
                                     <div>
-                                        <h4 class="font-black text-[#0F3823] text-base leading-snug">
+                                        <h4 class="font-black text-slate-900 text-base leading-snug">
                                             Trọn đời • Đổi máy linh hoạt
                                         </h4>
-                                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
                                             Khác với gói <strong>Vĩnh viễn (1 máy)</strong> gắn cố định, gói <strong>Đặc quyền VIP</strong> cho phép chuyển bản quyền sang máy mới tới <strong>2 lần/năm</strong>.
                                         </p>
                                     </div>
                                 </div>
 
-                                <div class="grid grid-cols-1 gap-1.5 text-xs font-bold text-[#1B4D3E] bg-white/80 rounded-xl p-3 border border-amber-200/80">
-                                    <div class="flex items-center gap-2"><span>✅</span> <span>Mở khóa trọn đời 100% tính năng PRO</span></div>
+                                <div class="grid grid-cols-1 gap-1.5 text-xs font-bold text-slate-700 bg-white/90 rounded-xl p-3 border border-slate-200/80">
+                                    <div class="flex items-center gap-2"><span>💎</span> <span>Mở khóa trọn đời 100% tính năng PRO</span></div>
                                     <div class="flex items-center gap-2"><span>🔄</span> <span>Đổi thiết bị linh hoạt (tối đa 2 lần/năm)</span></div>
                                     <div class="flex items-center gap-2"><span>⚡</span> <span>Ưu tiên hỗ trợ kỹ thuật trực tiếp 1-1</span></div>
                                 </div>
 
-                                <div class="bg-[#181207] text-white rounded-xl p-3.5 border border-amber-400/50 space-y-1">
+                                <div class="bg-gradient-to-r from-slate-900 via-[#1E293B] to-[#26231C] text-white rounded-xl p-3.5 border border-amber-200/50 space-y-1 shadow-md">
                                     <div class="flex items-center justify-between gap-2">
-                                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-200">Mức giá ưu đãi</span>
-                                        <span class="text-lg font-black font-mono tracking-wider vip-price-shimmer">x.xxx.xxx?</span>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Mức giá ưu đãi</span>
+                                        <span class="text-lg font-black font-mono tracking-wider diamond-price-light">x.xxx.xxx?</span>
                                     </div>
-                                    <p class="text-xs text-amber-100/90">
-                                        Liên hệ tác giả <strong class="text-[#FACC15]">Đoàn Ngọc Ấn</strong> để được báo giá &amp; kích hoạt:
+                                    <p class="text-xs text-slate-200">
+                                        Liên hệ tác giả <strong class="text-[#FEF3C7]">Đoàn Ngọc Ấn</strong> để được báo giá &amp; kích hoạt:
                                     </p>
                                     <p class="text-xs font-bold text-sky-300 flex items-center gap-1.5 pt-0.5">
                                         <span>📞 Zalo:</span>
@@ -719,10 +799,10 @@
                 },
                 flexible: {
                     id: "flexible",
-                    badge: "👑 GÓI ĐẶC QUYỀN VIP • ĐỔI MÁY LINH HOẠT",
+                    badge: "💎 GÓI ĐẶC QUYỀN VIP • ĐỔI MÁY LINH HOẠT",
                     displayName: "Đặc quyền VIP (Đổi máy linh hoạt)",
                     durationPill: "🔄 Trọn đời • Đổi máy tối đa 2 lần/năm",
-                    priceLabel: "xxxxxx?",
+                    priceLabel: "x.xxx.xxx?",
                     baseAmount: 0,
                     discountAmount: 0,
                     oldPriceText: "Liên hệ tác giả để được báo giá",
@@ -1324,17 +1404,17 @@
                     discountBadge.classList.add('hidden');
 
                     activeAmount = 0;
-                    headerPriceText.textContent = plan.priceLabel || "xxxxxx?";
-                    headerPriceText.classList.add('font-mono', 'tracking-wider', 'vip-price-shimmer');
+                    headerPriceText.textContent = plan.priceLabel || "x.xxx.xxx?";
+                    headerPriceText.classList.add('font-mono', 'tracking-wider', 'diamond-price-light');
                     headerOldPrice.textContent = plan.oldPriceText;
                     headerOldPrice.classList.remove('line-through');
-                    headerOldPrice.classList.add('text-amber-200', 'font-bold');
-                    displayAmount.textContent = plan.priceLabel || "xxxxxx?";
+                    headerOldPrice.classList.add('text-sky-200', 'font-bold');
+                    displayAmount.textContent = plan.priceLabel || "x.xxx.xxx?";
                     return;
                 }
 
-                headerPriceText.classList.remove('font-mono', 'tracking-wider', 'vip-price-shimmer');
-                headerOldPrice.classList.remove('text-amber-200', 'font-bold');
+                headerPriceText.classList.remove('font-mono', 'tracking-wider', 'diamond-price-light');
+                headerOldPrice.classList.remove('text-sky-200', 'font-bold');
 
                 autoPlanFields.classList.remove('hidden-step');
                 flexiblePlanBox.classList.add('hidden-step');
