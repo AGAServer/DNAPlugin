@@ -43,6 +43,13 @@
 
         .pro-card-header {
             background: linear-gradient(135deg, #0D3321 0%, #1B4D3E 55%, #166534 100%);
+            transition: background 0.35s ease;
+        }
+        .pro-card-header-vip {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(250, 204, 21, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+                linear-gradient(135deg, #1A1205 0%, #3B2808 48%, #0F2922 100%) !important;
         }
 
         @keyframes float-shine {
@@ -71,6 +78,83 @@
         }
         .float-slow { animation: badge-float 3.2s ease-in-out infinite; }
 
+        /* =========================================================
+           HIỆU ỨNG ĐẶC BIỆT CHO GÓI ĐẶC QUYỀN VIP (ĐỔI MÁY LINH HOẠT)
+           ========================================================= */
+        @keyframes vip-auto-sheen {
+            0% { transform: translateX(-150%) skewX(-22deg); }
+            28%, 100% { transform: translateX(260%) skewX(-22deg); }
+        }
+        @keyframes vip-aura-pulse {
+            0%, 100% { box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.55), 0 8px 24px rgba(245, 158, 11, 0.24); }
+            50% { box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.95), 0 12px 32px rgba(250, 204, 21, 0.45); }
+        }
+        @keyframes vip-text-shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Thẻ VIP bên cột trái */
+        .vip-card-special {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 92% 10%, rgba(250, 204, 21, 0.30) 0%, transparent 48%),
+                radial-gradient(circle at 10% 92%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+                linear-gradient(135deg, #1E1607 0%, #3A2A0B 48%, #0E2B25 100%) !important;
+            border: 1.5px solid rgba(250, 204, 21, 0.72) !important;
+            animation: vip-aura-pulse 3s ease-in-out infinite;
+        }
+        .vip-card-special::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 48%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.24), transparent);
+            transform: translateX(-150%) skewX(-22deg);
+            animation: vip-auto-sheen 4.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .vip-card-special:hover {
+            transform: translateY(-2px);
+        }
+        .vip-card-special.plan-card-active {
+            border-color: #FEF08A !important;
+            box-shadow: 0 0 0 2px #FACC15, 0 14px 34px rgba(250, 204, 21, 0.42) !important;
+        }
+
+        /* Nút VIP trong khung chọn bên cột phải */
+        .vip-btn-special {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1C1507 0%, #382809 55%, #113128 100%) !important;
+            border-color: #EAB308 !important;
+            box-shadow: 0 6px 18px rgba(234, 179, 8, 0.25);
+        }
+        .vip-btn-special::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.25), transparent);
+            transform: translateX(-150%) skewX(-22deg);
+            animation: vip-auto-sheen 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .vip-btn-special.plan-btn-active {
+            border-color: #FACC15 !important;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.65), 0 10px 24px rgba(217, 119, 6, 0.35) !important;
+        }
+
+        .vip-price-shimmer {
+            background: linear-gradient(90deg, #FDE047, #FFFFFF, #F59E0B, #FEF08A, #FDE047);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: vip-text-shimmer 3.2s linear infinite;
+        }
+
         #qr-canvas {
             transition: transform 0.2s ease;
         }
@@ -81,13 +165,13 @@
             transform: scale(0.98);
         }
 
-        /* Trạng thái chọn gói */
-        .plan-btn-active {
+        /* Trạng thái chọn gói thường */
+        .plan-btn-active:not(.vip-btn-special) {
             border-color: #15803D !important;
             background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%) !important;
             box-shadow: 0 6px 18px rgba(21, 128, 61, 0.14);
         }
-        .plan-card-active {
+        .plan-card-active:not(.vip-card-special) {
             border-color: #FACC15 !important;
             background: rgba(250, 204, 21, 0.14) !important;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
@@ -130,7 +214,7 @@
                 Nâng cấp <span class="text-[#FACC15]">Phiên Bản PRO</span>
             </h1>
             <p class="text-base md:text-lg text-green-100/90 max-w-2xl mx-auto leading-relaxed">
-                Mở khóa toàn bộ sức mạnh của DNAPlugin với các gói linh hoạt theo tháng, theo năm, trọn đời hoặc đổi thiết bị linh hoạt.
+                Mở khóa toàn bộ sức mạnh của DNAPlugin với các gói theo tháng, theo năm, vĩnh viễn cố định 1 máy hoặc gói Đặc quyền VIP đổi máy linh hoạt.
             </p>
         </div>
     </header>
@@ -190,7 +274,7 @@
                             <p class="text-xl font-black text-white leading-none">80.000<span class="text-xs font-bold text-emerald-200">đ</span></p>
                             <p class="text-[11px] text-emerald-200/80 mt-1.5">Trải nghiệm đầy đủ PRO ngắn hạn</p>
                         </div>
-                        <span class="mt-3 text-[11px] font-bold text-[#FACC15]">~2.660đ / ngày</span>
+                        <span class="mt-3 text-[11px] font-bold text-[#FACC15]">~2.660đ / ngày • 1 thiết bị</span>
                     </button>
 
                     <!-- Thẻ Gói 1 Năm -->
@@ -207,32 +291,40 @@
                         <span class="mt-3 text-[11px] font-bold text-sky-300">Giảm 20.000đ • ~795đ/ngày</span>
                     </button>
 
-                    <!-- Thẻ Gói Vĩnh Viễn -->
+                    <!-- Thẻ Gói Vĩnh Viễn (Cố định 1 máy) -->
                     <button type="button" data-plan-select="lifetime"
                         class="showcase-plan-card plan-card-active text-left bg-white/[0.08] hover:bg-white/[0.13] backdrop-blur-sm border border-white/15 rounded-2xl p-4 transition-all flex flex-col justify-between relative">
                         <div>
                             <div class="flex items-center justify-between gap-1 mb-2">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#FACC15]">Vĩnh Viễn</span>
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#FACC15]">Vĩnh Viễn (1 Máy)</span>
                                 <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-red-500 text-white">-20%</span>
                             </div>
                             <p class="text-xl font-black text-[#FACC15] leading-none">552.000<span class="text-xs font-bold text-amber-200">đ</span></p>
                             <p class="text-[11px] text-emerald-200/80 mt-1.5 line-through">Gốc: 690.000đ</p>
                         </div>
-                        <span class="mt-3 text-[11px] font-bold text-emerald-300">👑 Mua 1 lần dùng mãi mãi cho 1 thiết bị</span>
+                        <span class="mt-3 text-[11px] font-bold text-emerald-300">🔒 Dùng trọn đời • Cố định 1 máy</span>
                     </button>
 
-                    <!-- Thẻ Gói Vĩnh Viễn Đổi Thiết Bị Linh Hoạt -->
+                    <!-- Thẻ Gói ĐẶC QUYỀN VIP (Nổi bật đặc biệt + hiệu ứng ánh kim) -->
                     <button type="button" data-plan-select="flexible"
-                        class="showcase-plan-card text-left bg-white/[0.08] hover:bg-white/[0.13] backdrop-blur-sm border border-cyan-300/30 rounded-2xl p-4 transition-all flex flex-col justify-between relative">
-                        <div>
-                            <div class="flex items-center justify-between gap-1 mb-2">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-200">Vĩnh Viễn Linh Hoạt</span>
-                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-cyan-400/25 text-cyan-200">VIP</span>
+                        class="showcase-plan-card vip-card-special text-left rounded-2xl p-4 transition-all flex flex-col justify-between relative">
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between gap-1.5 mb-2">
+                                <span class="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-[#FDE047]">
+                                    👑 ĐẶC QUYỀN VIP
+                                </span>
+                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-[#FACC15] to-amber-500 text-[#1A1205] shadow">
+                                    ĐỔI MÁY
+                                </span>
                             </div>
-                            <p class="text-lg font-black text-white leading-tight">Đổi thiết bị linh hoạt</p>
-                            <p class="text-[11px] text-emerald-100/85 mt-1.5">👑 Kích hoạt vĩnh viễn, đổi thiết bị linh hoạt tối đa 2 lần/năm</p>
+                            <p class="text-2xl font-black font-mono tracking-wider vip-price-shimmer leading-none">xxxxxx?</p>
+                            <p class="text-[11px] font-bold text-amber-200/95 mt-1.5">
+                                Trọn đời • Đổi máy linh hoạt (2 lần/năm)
+                            </p>
                         </div>
-                        <span class="mt-3 text-[11px] font-bold text-cyan-300">💬 Liên hệ tác giả: Đoàn Ngọc Ấn</span>
+                        <span class="relative z-10 mt-3 inline-flex items-center gap-1 text-[11px] font-extrabold text-cyan-200">
+                            💬 Liên hệ tác giả để được báo giá →
+                        </span>
                     </button>
                 </div>
 
@@ -263,7 +355,7 @@
                         <div class="w-8 h-8 shrink-0 bg-white rounded-full flex items-center justify-center font-extrabold text-[#D97706] shadow-sm border border-amber-200">1</div>
                         <div>
                             <p class="font-bold text-gray-800">Chọn Gói &amp; Nhập Mã Thiết Bị (Device ID)</p>
-                            <p class="text-sm text-gray-600 mt-0.5">Chọn gói 30 ngày, 1 năm hoặc Vĩnh viễn, sau đó mở ứng dụng DNAPlugin &gt; bấm vào chức năng PRO bất kỳ &gt; chép Mã thiết bị 8 ký tự nhập vào khung bên cạnh. Nếu muốn <strong>kích hoạt vĩnh viễn, đổi thiết bị linh hoạt</strong>, hãy chọn gói tương ứng để liên hệ trực tiếp tác giả.</p>
+                            <p class="text-sm text-gray-600 mt-0.5">Chọn gói 30 ngày, 1 năm hoặc Vĩnh viễn (1 máy), sau đó mở DNAPlugin &gt; bấm chức năng PRO bất kỳ &gt; chép Mã thiết bị 8 ký tự nhập vào khung bên cạnh. Nếu cần <strong>đổi máy linh hoạt</strong>, hãy chọn gói <strong>ĐẶC QUYỀN VIP</strong> để liên hệ tác giả báo giá.</p>
                         </div>
                     </li>
                     <li class="flex gap-4">
@@ -289,13 +381,13 @@
             <div class="bg-white rounded-[28px] shadow-[0_20px_50px_rgba(15,56,35,0.12)] border border-emerald-100 overflow-hidden sticky top-24">
                 
                 <!-- Header Khung Kích Hoạt -->
-                <div class="pro-card-header px-6 pt-7 pb-7 text-center text-white relative overflow-hidden">
+                <div id="checkout-card-header" class="pro-card-header px-6 pt-7 pb-7 text-center text-white relative overflow-hidden">
                     <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
                     <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-yellow-400/10 blur-2xl pointer-events-none"></div>
 
                     <div class="relative z-10">
                         <span id="header-plan-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-200 bg-white/10 px-3 py-1 rounded-full border border-white/15 mb-3">
-                            👑 Gói DNAPlugin PRO • Vĩnh viễn theo thiết bị
+                            🔒 Gói DNAPlugin PRO • Vĩnh viễn (1 máy)
                         </span>
 
                         <div class="flex items-baseline justify-center gap-1.5">
@@ -311,7 +403,7 @@
 
                         <div class="mt-3.5">
                             <span id="header-duration-pill" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-950/50 px-4 py-1.5 rounded-full border border-emerald-400/30 shadow-inner">
-                                ✨ Mở khóa toàn bộ tính năng PRO • Trọn đời
+                                ✨ Trọn đời • Cố định 1 thiết bị
                             </span>
                         </div>
                     </div>
@@ -346,22 +438,21 @@
                                 <button type="button" data-plan-select="lifetime"
                                     class="form-plan-btn plan-btn-active relative rounded-xl border-2 border-gray-200 bg-white px-2.5 py-2.5 text-center transition-all hover:border-emerald-400">
                                     <span class="absolute -top-2 right-1.5 bg-red-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">HOT</span>
-                                    <div class="text-[11px] font-extrabold text-gray-800">Vĩnh viễn theo thiết bị</div>
+                                    <div class="text-[11px] font-extrabold text-gray-800">Vĩnh viễn (1 máy)</div>
                                     <div class="text-sm font-black text-emerald-700 mt-0.5">552.000đ</div>
                                     <div class="text-[10px] font-semibold text-gray-400 line-through">690.000đ</div>
                                 </button>
 
                                 <button type="button" data-plan-select="flexible"
-                                    class="form-plan-btn relative rounded-xl border-2 border-gray-200 bg-white px-2.5 py-2.5 text-center transition-all hover:border-emerald-400">
-                                    <span class="absolute -top-2 right-1.5 bg-[#0068FF] text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">VIP</span>
-                                    <div class="text-[11px] font-extrabold text-gray-800 leading-tight">Vĩnh viễn linh hoạt</div>
-                                    <div class="text-xs font-black text-[#0068FF] mt-1">Đổi thiết bị</div>
-                                    <div class="text-[10px] font-semibold text-gray-500">Liên hệ tác giả</div>
+                                    class="form-plan-btn vip-btn-special relative rounded-xl border-2 px-2.5 py-2.5 text-center transition-all">
+                                    <span class="relative z-10 inline-block bg-gradient-to-r from-[#FACC15] to-amber-400 text-[#1A1205] text-[9px] font-black px-2 py-0.5 rounded-full shadow-sm mb-0.5">👑 ĐẶC QUYỀN VIP</span>
+                                    <div class="relative z-10 text-sm font-black font-mono tracking-wider vip-price-shimmer">xxxxxx?</div>
+                                    <div class="relative z-10 text-[10px] font-bold text-amber-200/95">Đổi máy • Báo giá</div>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- KHỐI KÍCH HOẠT TỰ ĐỘNG (Gói Tháng / Năm / Vĩnh viễn cố định) -->
+                        <!-- KHỐI KÍCH HOẠT TỰ ĐỘNG (Gói Tháng / Năm / Vĩnh viễn cố định 1 máy) -->
                         <div id="auto-plan-fields" class="space-y-4">
                             <div class="flex items-center justify-center gap-2 pt-1">
                                 <span class="h-px flex-1 bg-gradient-to-r from-transparent to-emerald-200"></span>
@@ -396,7 +487,7 @@
                                 </div>
                             </div>
 
-                            <!-- Ô NHẬP MÃ GIỚI THIỆU (Áp dụng cho gói Vĩnh viễn) -->
+                            <!-- Ô NHẬP MÃ GIỚI THIỆU (Áp dụng cho gói Vĩnh viễn 1 máy) -->
                             <div id="ref-code-box" class="text-left bg-gradient-to-br from-emerald-50/90 to-green-50/60 p-4 rounded-2xl border border-emerald-200/90">
                                 <label class="block text-xs font-extrabold text-[#1B4D3E] mb-2">
                                     🎁 Mã giới thiệu nhận ưu đãi <span class="text-gray-500 font-normal">(Giảm ngay 22.000đ)</span>
@@ -423,37 +514,44 @@
                             </p>
                         </div>
 
-                        <!-- KHỐI GÓI VĨNH VIỄN, ĐỔI THIẾT BỊ LINH HOẠT (LIÊN HỆ TÁC GIẢ QUA ZALO) -->
+                        <!-- KHỐI GÓI ĐẶC QUYỀN VIP (LIÊN HỆ TÁC GIẢ BÁO GIÁ QUA ZALO) -->
                         <div id="flexible-plan-box" class="hidden-step space-y-4 pt-1">
                             <div class="flex items-center justify-center gap-2">
-                                <span class="h-px flex-1 bg-gradient-to-r from-transparent to-emerald-200"></span>
-                                <p class="font-extrabold text-[#1B4D3E] text-xs uppercase tracking-wider">Kích Hoạt Trực Tiếp</p>
-                                <span class="h-px flex-1 bg-gradient-to-l from-transparent to-emerald-200"></span>
+                                <span class="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300"></span>
+                                <p class="font-black text-amber-700 text-xs uppercase tracking-wider">👑 Gói Đặc Quyền VIP</p>
+                                <span class="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300"></span>
                             </div>
 
-                            <div class="bg-gradient-to-br from-emerald-50 via-teal-50/60 to-sky-50/70 rounded-2xl p-5 border border-emerald-200/90 text-left space-y-3.5 shadow-inner">
+                            <div class="rounded-2xl p-5 border-2 border-amber-300/90 bg-gradient-to-br from-[#FFFBEB] via-amber-50/70 to-emerald-50/70 text-left space-y-3.5 shadow-inner relative overflow-hidden">
                                 <div class="flex items-start gap-3">
-                                    <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-700 text-[#FACC15] flex items-center justify-center text-lg shadow-sm">
-                                        🔄
+                                    <div class="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-[#1C1507] to-[#3A2A0B] text-[#FACC15] border border-amber-400/60 flex items-center justify-center text-xl shadow-md">
+                                        👑
                                     </div>
                                     <div>
-                                        <h4 class="font-extrabold text-[#0F3823] text-base leading-snug">
-                                            Kích hoạt vĩnh viễn, đổi thiết bị linh hoạt
+                                        <h4 class="font-black text-[#0F3823] text-base leading-snug">
+                                            Trọn đời • Đổi máy linh hoạt
                                         </h4>
                                         <p class="text-xs text-gray-600 mt-1 leading-relaxed">
-                                            Sử dụng trọn bộ tính năng PRO vĩnh viễn và được hỗ trợ chuyển đổi bản quyền khi bạn thay đổi điện thoại mới (tối đa 2 lần/năm).
+                                            Khác với gói <strong>Vĩnh viễn (1 máy)</strong> gắn cố định, gói <strong>Đặc quyền VIP</strong> cho phép chuyển bản quyền sang máy mới tới <strong>2 lần/năm</strong>.
                                         </p>
                                     </div>
                                 </div>
 
-                                <div class="bg-white/90 rounded-xl p-3.5 border border-emerald-100 space-y-1.5">
-                                    <p class="text-xs text-gray-600">
-                                        Để kích hoạt vui lòng liên hệ tác giả:
+                                <div class="grid grid-cols-1 gap-1.5 text-xs font-bold text-[#1B4D3E] bg-white/80 rounded-xl p-3 border border-amber-200/80">
+                                    <div class="flex items-center gap-2"><span>✅</span> <span>Mở khóa trọn đời 100% tính năng PRO</span></div>
+                                    <div class="flex items-center gap-2"><span>🔄</span> <span>Đổi thiết bị linh hoạt (tối đa 2 lần/năm)</span></div>
+                                    <div class="flex items-center gap-2"><span>⚡</span> <span>Ưu tiên hỗ trợ kỹ thuật trực tiếp 1-1</span></div>
+                                </div>
+
+                                <div class="bg-[#181207] text-white rounded-xl p-3.5 border border-amber-400/50 space-y-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-200">Mức giá ưu đãi</span>
+                                        <span class="text-lg font-black font-mono tracking-wider vip-price-shimmer">xxxxxx?</span>
+                                    </div>
+                                    <p class="text-xs text-amber-100/90">
+                                        Liên hệ tác giả <strong class="text-[#FACC15]">Đoàn Ngọc Ấn</strong> để được báo giá &amp; kích hoạt:
                                     </p>
-                                    <p class="text-base font-black text-[#0F3823]">
-                                        Đoàn Ngọc Ấn
-                                    </p>
-                                    <p class="text-xs font-bold text-[#0068FF] flex items-center gap-1.5">
+                                    <p class="text-xs font-bold text-sky-300 flex items-center gap-1.5 pt-0.5">
                                         <span>📞 Zalo:</span>
                                         <span class="font-mono tracking-wider">0856521139</span>
                                     </p>
@@ -463,12 +561,12 @@
                             <a href="https://zalo.me/0856521139" target="_blank" rel="noopener noreferrer"
                                 class="btn-shine w-full bg-gradient-to-r from-[#0068FF] to-[#0052CC] hover:from-[#1A78FF] hover:to-[#0068FF] text-white font-black text-sm tracking-wide py-4 rounded-2xl shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 transform hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
-                                <span>LIÊN HỆ TÁC GIẢ (ZALO)</span>
+                                <span>LIÊN HỆ TÁC GIẢ BÁO GIÁ (ZALO)</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </a>
 
                             <p class="text-[11px] text-gray-400 pt-1">
-                                💬 Bấm nút trên để chuyển hướng trực tiếp sang Zalo: 0856521139
+                                💬 Bấm nút trên để mở Zalo trực tiếp: 0856521139
                             </p>
                         </div>
                     </div>
@@ -508,7 +606,7 @@
                         <div class="bg-slate-50/90 rounded-2xl p-4 text-left space-y-2.5 border border-slate-200/70">
                             <div class="flex justify-between items-center border-b border-slate-200/70 pb-2">
                                 <span class="text-xs text-gray-500">Gói dịch vụ</span>
-                                <span id="display-plan-name" class="font-extrabold text-sm text-[#0F3823]">Gói Vĩnh Viễn (Trọn đời)</span>
+                                <span id="display-plan-name" class="font-extrabold text-sm text-[#0F3823]">Vĩnh Viễn (Cố định 1 máy)</span>
                             </div>
                             <div class="flex justify-between items-center border-b border-slate-200/70 pb-2">
                                 <span class="text-xs text-gray-500">Ngân hàng</span>
@@ -608,9 +706,9 @@
                 },
                 lifetime: {
                     id: "lifetime",
-                    badge: "👑 Gói DNAPlugin PRO • Vĩnh Viễn",
-                    displayName: "Gói Vĩnh Viễn (Trọn đời)",
-                    durationPill: "✨ Mở khóa toàn bộ tính năng PRO • Trọn đời",
+                    badge: "🔒 Gói DNAPlugin PRO • Vĩnh Viễn (1 Máy)",
+                    displayName: "Vĩnh Viễn (Cố định 1 máy)",
+                    durationPill: "✨ Trọn đời • Cố định 1 thiết bị",
                     baseAmount: 552000,
                     discountAmount: 530000,
                     oldPriceText: "Gốc: 690.000 VNĐ (-20%)",
@@ -621,13 +719,13 @@
                 },
                 flexible: {
                     id: "flexible",
-                    badge: "💎 Gói DNAPlugin PRO • Vĩnh Viễn Linh Hoạt",
-                    displayName: "Vĩnh viễn, đổi thiết bị linh hoạt",
-                    durationPill: "🔄 Kích hoạt vĩnh viễn • Đổi thiết bị linh hoạt",
-                    priceLabel: "Liên hệ tác giả",
+                    badge: "👑 GÓI ĐẶC QUYỀN VIP • ĐỔI MÁY LINH HOẠT",
+                    displayName: "Đặc quyền VIP (Đổi máy linh hoạt)",
+                    durationPill: "🔄 Trọn đời • Đổi máy tối đa 2 lần/năm",
+                    priceLabel: "xxxxxx?",
                     baseAmount: 0,
                     discountAmount: 0,
-                    oldPriceText: "Để kích hoạt vui lòng liên hệ tác giả: Đoàn Ngọc Ấn",
+                    oldPriceText: "Liên hệ tác giả để được báo giá",
                     oldPriceStrike: false,
                     allowRefDiscount: false,
                     contactOnly: true,
@@ -657,6 +755,7 @@
             const stepInput = document.getElementById('step-input-data');
             const stepQR = document.getElementById('step-show-qr');
             const checkoutPanel = document.getElementById('checkout-panel');
+            const checkoutCardHeader = document.getElementById('checkout-card-header');
             const autoPlanFields = document.getElementById('auto-plan-fields');
             const flexiblePlanBox = document.getElementById('flexible-plan-box');
             
@@ -1214,6 +1313,10 @@
                 headerDurationPill.textContent = plan.durationPill;
                 displayPlanName.textContent = plan.displayName;
 
+                if (checkoutCardHeader) {
+                    checkoutCardHeader.classList.toggle('pro-card-header-vip', !!plan.contactOnly);
+                }
+
                 if (plan.contactOnly) {
                     autoPlanFields.classList.add('hidden-step');
                     flexiblePlanBox.classList.remove('hidden-step');
@@ -1221,12 +1324,17 @@
                     discountBadge.classList.add('hidden');
 
                     activeAmount = 0;
-                    headerPriceText.textContent = plan.priceLabel || "Liên hệ tác giả";
+                    headerPriceText.textContent = plan.priceLabel || "xxxxxx?";
+                    headerPriceText.classList.add('font-mono', 'tracking-wider', 'vip-price-shimmer');
                     headerOldPrice.textContent = plan.oldPriceText;
                     headerOldPrice.classList.remove('line-through');
-                    displayAmount.textContent = plan.priceLabel || "Liên hệ tác giả";
+                    headerOldPrice.classList.add('text-amber-200', 'font-bold');
+                    displayAmount.textContent = plan.priceLabel || "xxxxxx?";
                     return;
                 }
+
+                headerPriceText.classList.remove('font-mono', 'tracking-wider', 'vip-price-shimmer');
+                headerOldPrice.classList.remove('text-amber-200', 'font-bold');
 
                 autoPlanFields.classList.remove('hidden-step');
                 flexiblePlanBox.classList.add('hidden-step');
