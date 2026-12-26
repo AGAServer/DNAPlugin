@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-THBFHHSV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-THBFHHSV');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chính sách bảo vệ thông tin cá nhân - DNAPlugin</title>
+    <link rel="icon" type="image/png" href="DNAPlugin.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; scroll-behavior: smooth; background-color: #F4F7F5; }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 8px rgba(52, 211, 153, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(52, 211, 153, 0.8); }
+        }
+        .logo-glow { animation: pulse-glow 3s infinite; border-radius: 50%; }
+        .gis-background {
+            background-color: #081b12;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.16) 0%, transparent 60%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            background-position: center center;
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col min-h-screen">
+
+        <!-- Thanh Menu Điều hướng Đồng bộ Toàn Trang -->
+    <nav class="bg-[#E2F1E8]/95 backdrop-blur-md py-3.5 px-4 lg:px-6 shadow-sm sticky top-0 z-50 border-b border-green-200/80">
+        <div class="max-w-[1400px] mx-auto flex justify-between items-center gap-3">
+            <!-- LOGO VÀ SUBTEXT -->
+            <a href="index.html" class="flex items-center gap-3 shrink-0">
+                <img src="DNAPlugin.png" alt="DNAPlugin Logo" class="w-11 h-11 object-contain rounded-full border-2 border-green-400 logo-glow bg-white p-0.5 shrink-0">
+                <div class="flex flex-col justify-center">
+                    <span class="font-black text-[#0F3823] text-xl tracking-tight leading-none">DNAPlugin</span>
+                    <span class="text-[9px] md:text-[10px] font-bold text-green-700 mt-1 uppercase tracking-wider">Công cụ tiện ích Kỹ thuật Lâm nghiệp</span>
+                </div>
+            </a>
+
+            <!-- Liên kết điều hướng trên Desktop -->
+            <div class="hidden lg:flex items-center gap-6 xl:gap-7 text-[#2D5A40] font-bold text-sm xl:text-[15px]">
+                <a href="index.html" class="hover:text-green-700 transition-colors">Trang chủ</a>
+                <a href="tin-tuc.html" class="hover:text-green-700 transition-colors">Tin tức</a>
+                <a href="tinh-nang.html" class="hover:text-green-700 transition-colors">Tính năng</a>
+                <a href="hinh-anh.html" class="hover:text-green-700 transition-colors">Hình ảnh</a>
+                <a href="video.html" class="hover:text-green-700 transition-colors">Video</a>
+                <a href="tac-gia.html" class="hover:text-green-700 transition-colors">Tác giả</a>
+                <a href="pro.html" class="hover:text-green-700 transition-colors">DNAPlugin PRO</a>
+                <a href="https://play.google.com/store/apps/details?id=com.DNAPlugin.dnaplugin.app" target="_blank" rel="noopener noreferrer" class="bg-[#FACC15] text-[#0F3823] px-4 py-2 rounded-lg hover:bg-yellow-400 hover:shadow-md transition-all flex items-center gap-2 border border-yellow-500 ml-1 shrink-0">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span class="font-bold text-sm">Tải App DNAPlugin</span>
+                </a>
+            </div>
+
+            <!-- Nhóm nút gọn trên Mobile / Tablet -->
+            <div class="flex lg:hidden items-center gap-2">
+                <a href="https://play.google.com/store/apps/details?id=com.DNAPlugin.dnaplugin.app" target="_blank" rel="noopener noreferrer" class="bg-[#FACC15] text-[#0F3823] px-3 py-1.5 rounded-lg hover:bg-yellow-400 transition-all flex items-center gap-1.5 border border-yellow-500 text-xs font-extrabold">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>Tải App</span>
+                </a>
+                <button type="button" id="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false" class="p-2 rounded-lg bg-white/80 text-[#0F3823] border border-green-300 hover:bg-green-100 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu xổ xuống trên Mobile / Tablet -->
+        <div id="mobile-menu-drawer" class="hidden lg:hidden mt-3 pt-3 border-t border-green-200/90 space-y-1 text-sm">
+            <a href="index.html" class="block px-3.5 py-2.5 rounded-xl text-[#0F3823] hover:bg-green-200/70 font-bold transition-colors">Trang chủ</a>
+            <a href="tin-tuc.html" class="block px-3.5 py-2.5 rounded-xl text-[#0F3823] hover:bg-green-200/70 font-bold transition-colors">Tin tức</a>
+            <a href="tinh-nang.html" class="block px-3.5 py-2.5 rounded-xl text-[#0F3823] hover:bg-green-200/70 font-bold transition-colors">Tính năng</a>
+            <a href="hinh-anh.html" class="block px-3.5 py-2.5 rounded-xl text-[#0F3823] hover:bg-green-200/70 font-bold transition-colors">Hình ảnh</a>
+            <a href="video.html" class="block px-3.5 py-2.5 rounded-xl text-[#0F3823] hover:bg-green-200/70 font-bold transition-colors">Video</a>
+            <a href="tac-gia.html" class="block px-3.5 py-2.5 rounded-xl text-[#0F3823] hover:bg-green-200/70 font-bold transition-colors">Tác giả</a>
+            <a href="pro.html" class="block px-3.5 py-2.5 rounded-xl text-[#0F3823] hover:bg-green-200/70 font-bold transition-colors">DNAPlugin PRO</a>
+        </div>
+    </nav>
+
+    <header class="gis-background py-12 text-center border-b border-green-900">
+        <div class="max-w-4xl mx-auto px-6">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-green-900/70 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+                🔒 Bảo mật dữ liệu
+            </span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-3 drop-shadow-md">Chính sách bảo vệ thông tin cá nhân</h1>
+            <p class="text-sm md:text-base text-green-100/85 max-w-2xl mx-auto">Cam kết minh bạch mục đích thu thập, phạm vi sử dụng và bảo vệ thông tin cá nhân người dùng DNAPlugin.</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-10 px-4 lg:px-6">
+        <article class="bg-white rounded-3xl shadow-sm border border-emerald-100 p-6 md:p-10 space-y-6 leading-relaxed text-[15px] text-gray-700">
+            <p>Website <strong>dnaplugin.id.vn</strong> cam kết bảo vệ quyền riêng tư và dữ liệu cá nhân của khách hàng theo đúng quy định tại Nghị định 52/2013/NĐ-CP (được sửa đổi, bổ sung bởi Nghị định 85/2021/NĐ-CP) và các quy định pháp luật hiện hành về bảo vệ dữ liệu cá nhân.</p>
+
+            <section class="space-y-2">
+                <h2 class="text-lg font-extrabold text-[#0F3823]">1. Mục đích và phạm vi thu thập thông tin</h2>
+                <p>Hệ thống chỉ thu thập các thông tin tối thiểu cần thiết để phục vụ việc kích hoạt bản quyền và hỗ trợ khách hàng, bao gồm:</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>Mã định danh thiết bị (Device ID 8 ký tự)</strong> do ứng dụng tạo ra để gắn bản quyền.</li>
+                    <li><strong>Họ và tên</strong> (không bắt buộc trên form web), <strong>số điện thoại / Zalo hoặc email</strong> khi khách hàng chủ động liên hệ tư vấn, bảo hành hoặc gửi khiếu nại.</li>
+                    <li>Thông tin đối soát giao dịch chuyển khoản (mã giao dịch, số tiền, thời gian và nội dung chuyển khoản).</li>
+                </ul>
+                <p>Website không thu thập mật khẩu ngân hàng, thông tin thẻ tín dụng hay dữ liệu bản đồ thực địa lưu cục bộ trên máy của người dùng.</p>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="text-lg font-extrabold text-[#0F3823]">2. Phạm vi sử dụng thông tin</h2>
+                <p>Thông tin thu thập chỉ được sử dụng trong phạm vi nội bộ cho các mục đích sau:</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>Xác thực thanh toán, cấp phát và duy trì trạng thái bản quyền DNAPlugin PRO cho đúng thiết bị.</li>
+                    <li>Hỗ trợ kỹ thuật, khôi phục bản quyền (đối với gói VIP đổi máy) và giải quyết khiếu nại giao dịch.</li>
+                    <li>Ngăn chặn hành vi gian lận, giả mạo chuyển khoản hoặc lạm dụng hệ thống.</li>
+                </ul>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="text-lg font-extrabold text-[#0F3823]">3. Thời gian lưu trữ thông tin</h2>
+                <p>Dữ liệu bản quyền (Mã thiết bị, tên gói và lịch sử đối soát kích hoạt) được lưu trữ an toàn trên hệ thống trong suốt thời gian khách hàng sử dụng dịch vụ (để đảm bảo không bị mất bản quyền khi cài lại ứng dụng) hoặc cho đến khi khách hàng gửi yêu cầu xóa bỏ thông tin cá nhân.</p>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="text-lg font-extrabold text-[#0F3823]">4. Những người hoặc tổ chức có thể được tiếp cận với thông tin</h2>
+                <p>Chúng tôi cam kết <strong>không bán, không chia sẻ, không trao đổi</strong> thông tin cá nhân của khách hàng cho bên thứ ba vì mục đích thương mại. Các đối tượng được tiếp cận thông tin chỉ giới hạn ở:</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>Chủ sở hữu website và bộ phận kỹ thuật trực tiếp vận hành DNAPlugin.</li>
+                    <li>Đơn vị cung cấp hạ tầng máy chủ lưu trữ/xử lý kỹ thuật (nền tảng Google Cloud / Google Apps Script) theo chuẩn bảo mật của nhà cung cấp hạ tầng.</li>
+                    <li>Cơ quan nhà nước có thẩm quyền khi có yêu cầu bằng văn bản theo quy định của pháp luật.</li>
+                </ul>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="text-lg font-extrabold text-[#0F3823]">5. Địa chỉ của đơn vị thu thập và quản lý thông tin cá nhân</h2>
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 text-sm space-y-1">
+                    <p><strong>Chủ sở hữu quản lý:</strong> Đoàn Ngọc Ấn</p>
+                    <p><strong>Mã số thuế cá nhân:</strong> [DIEN_MST_CA_NHAN]</p>
+                    <p><strong>Địa chỉ:</strong> 13 Nguyễn Tất Thành, xã Liên Sơn Lắk, tỉnh Đắk Lắk</p>
+                    <p><strong>Điện thoại / Zalo:</strong> 085.652.1139 — <strong>Email:</strong> ngocan.holak@gmail.com</p>
+                </div>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="text-lg font-extrabold text-[#0F3823]">6. Phương tiện và công cụ để người dùng tiếp cận, chỉnh sửa và xóa dữ liệu</h2>
+                <p>Khách hàng có quyền yêu cầu kiểm tra, cập nhật, đính chính hoặc hủy bỏ thông tin cá nhân của mình bất cứ lúc nào bằng cách gửi yêu cầu qua Zalo/SĐT <strong>085.652.1139</strong> hoặc email <strong>ngocan.holak@gmail.com</strong>. Yêu cầu hợp lệ sẽ được xác minh và thực hiện trong vòng <strong>48 giờ làm việc</strong>.</p>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="text-lg font-extrabold text-[#0F3823]">7. Cơ chế tiếp nhận và giải quyết khiếu nại liên quan đến thông tin cá nhân</h2>
+                <p>Khi phát hiện thông tin cá nhân bị sử dụng sai mục đích hoặc nghi ngờ có sự xâm nhập trái phép, khách hàng vui lòng thông báo ngay qua đường dây nóng <strong>085.652.1139</strong> hoặc email <strong>ngocan.holak@gmail.com</strong>. Chúng tôi có trách nhiệm tiếp nhận, kiểm tra kỹ thuật, áp dụng biện pháp ngăn chặn ngay lập tức và thông báo kết quả xử lý tới khách hàng trong vòng <strong>03 ngày làm việc</strong>.</p>
+            </section>
+            <div class="pt-6 mt-6 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4 text-sm">
+                <span class="text-gray-500">Cập nhật lần cuối: <strong>Tháng 12/2026</strong></span>
+                <a href="pro.html" class="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:text-emerald-900">
+                    ← Quay lại trang Kích hoạt DNAPlugin PRO
+                </a>
+            </div>
+        </article>
+    </main>
+
+        <!-- Chân trang Đồng bộ Chuẩn Bộ Công Thương -->
+    <footer class="bg-gray-900 text-gray-300 py-10 border-t border-gray-800 mt-auto z-10 relative text-sm">
+        <div class="max-w-[1400px] mx-auto px-4 lg:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Cột 1 (5/12): Thông tin chủ sở hữu website bắt buộc theo NĐ 52/2013 & 85/2021 -->
+            <div class="lg:col-span-5 space-y-2 text-left">
+                <div class="flex items-center gap-2.5 mb-3">
+                    <img src="DNAPlugin.png" alt="DNAPlugin" class="w-9 h-9 rounded-full bg-white p-0.5 border border-emerald-500/60 shrink-0">
+                    <div>
+                        <h4 class="font-extrabold text-white text-base leading-tight">DNAPlugin - Bản đồ Lâm nghiệp</h4>
+                        <a href="https://www.dnaplugin.id.vn" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-[#FACC15]">www.dnaplugin.id.vn</a>
+                    </div>
+                </div>
+                <p><strong class="text-gray-200">Chủ sở hữu website:</strong> Đoàn Ngọc Ấn</p>
+                <p><strong class="text-gray-200">Mã số thuế cá nhân:</strong> [DIEN_MST_CA_NHAN]</p>
+                <p><strong class="text-gray-200">Địa chỉ:</strong> 13 Nguyễn Tất Thành, xã Liên Sơn Lắk, tỉnh Đắk Lắk</p>
+                <p><strong class="text-gray-200">Điện thoại / Zalo hỗ trợ:</strong> <a href="tel:0856521139" class="text-emerald-400 hover:text-[#FACC15] font-semibold no-underline transition-colors">085.652.1139</a></p>
+                <p><strong class="text-gray-200">Email:</strong> <a href="mailto:ngocan.holak@gmail.com" class="text-white hover:text-[#FACC15] no-underline transition-colors">ngocan.holak@gmail.com</a></p>
+                <div class="pt-2.5 mt-2 border-t border-gray-800 space-y-1 text-xs text-gray-400">
+                    <p>Group Zalo: <a href="https://zalo.me/g/tqpvylgqn23umbnzdles" target="_blank" rel="noopener noreferrer" class="text-gray-200 hover:text-[#FACC15] no-underline transition-colors">DNAPlugin - DoanNgocAnPlugin</a></p>
+                    <p>Group Facebook: <a href="https://www.facebook.com/groups/197030321506227" target="_blank" rel="noopener noreferrer" class="text-gray-200 hover:text-[#FACC15] no-underline transition-colors">Ứng dụng Công nghệ trong lĩnh vực Lâm nghiệp</a></p>
+                </div>
+            </div>
+
+            <!-- Cột 2 (4/12): 5 Chính sách & Quy định bắt buộc Bộ Công Thương -->
+            <div class="lg:col-span-4 space-y-2 text-left">
+                <h4 class="font-extrabold text-white text-base mb-3">Chính sách &amp; Quy định</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="dieu-khoan-giao-dich.html" class="hover:text-emerald-400 transition-colors">• Điều kiện giao dịch chung &amp; Hướng dẫn kích hoạt</a></li>
+                    <li><a href="chinh-sach-thanh-toan.html" class="hover:text-emerald-400 transition-colors">• Chính sách thanh toán</a></li>
+                    <li><a href="chinh-sach-giao-nhan.html" class="hover:text-emerald-400 transition-colors">• Chính sách cung cấp dịch vụ số</a></li>
+                    <li><a href="chinh-sach-hoan-tien.html" class="hover:text-emerald-400 transition-colors">• Chính sách bảo hành, hoàn tiền &amp; giải quyết khiếu nại</a></li>
+                    <li><a href="chinh-sach-bao-mat.html" class="hover:text-emerald-400 transition-colors">• Chính sách bảo vệ thông tin cá nhân</a></li>
+                </ul>
+                <div class="pt-2.5 mt-2 border-t border-gray-800 text-xs text-gray-400 space-y-1">
+                    <p>Hỗ trợ kỹ thuật &amp; tiếp nhận khiếu nại: <strong class="text-gray-200">07:30 – 21:00</strong> hằng ngày.</p>
+                    <p>Hệ thống kích hoạt bản quyền VietQR hoạt động tự động 24/7.</p>
+                    <!-- Sau khi online.gov.vn phê duyệt, chèn biểu tượng "Đã thông báo Bộ Công Thương" kèm link xác thực tại đây -->
+                </div>
+            </div>
+
+            <!-- Cột 3 (3/12): Thống Kê Truy Cập Thực Tế -->
+            <div class="md:col-span-2 lg:col-span-3 flex justify-start lg:justify-end">
+                <div class="bg-gray-800 p-4 rounded-xl border border-gray-700 shadow-lg w-full max-w-[300px]">
+                    <h4 class="text-xs font-bold text-gray-300 uppercase tracking-widest mb-3 flex items-center justify-between border-b border-gray-700 pb-2">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                            Thống Kê Truy Cập
+                        </span>
+                        <span class="flex h-2.5 w-2.5 relative" title="Hệ thống đang hoạt động">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                        </span>
+                    </h4>
+                    
+                    <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-gray-400">Đang Online:</span>
+                            <span class="font-bold text-green-400" id="stat-online">--</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-gray-400">Hôm nay:</span>
+                            <span class="font-bold text-white" id="stat-today">--</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-gray-400">Tuần này:</span>
+                            <span class="font-bold text-white" id="stat-week">--</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-gray-400">Tháng này:</span>
+                            <span class="font-bold text-white" id="stat-month">--</span>
+                        </div>
+                        <div class="col-span-2 flex justify-between items-center bg-gray-900 px-3 py-2 rounded-lg border border-gray-700 mt-1">
+                            <span class="text-xs font-bold text-gray-400">TỔNG TRUY CẬP:</span>
+                            <span id="stat-loading" class="w-4 h-4 border-2 border-[#FACC15] border-t-transparent rounded-full animate-spin"></span>
+                            <span class="font-black text-[#FACC15] text-base tracking-wider hidden" id="stat-total">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-[1400px] mx-auto px-4 lg:px-6 border-t border-gray-800 mt-8 pt-5 text-center text-xs text-gray-500">
+            &copy; 2026 DNAPlugin (www.dnaplugin.id.vn). Bản quyền thuộc về tác giả Đoàn Ngọc Ấn.
+        </div>
+    </footer>
+
+    <!-- SCRIPT ĐIỀU KHIỂN MENU MOBILE & THỐNG KÊ TRUY CẬP -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Nút bật/tắt Menu trên Mobile
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const menuDrawer = document.getElementById('mobile-menu-drawer');
+            if (menuBtn && menuDrawer) {
+                menuBtn.addEventListener('click', () => {
+                    const isHidden = menuDrawer.classList.toggle('hidden');
+                    menuBtn.setAttribute('aria-expanded', String(!isHidden));
+                });
+            }
+
+            // 2. Gọi API Thống kê truy cập thực tế
+            const statOnline = document.getElementById('stat-online');
+            const statToday = document.getElementById('stat-today');
+            const statWeek = document.getElementById('stat-week');
+            const statMonth = document.getElementById('stat-month');
+            const statTotal = document.getElementById('stat-total');
+            const statLoading = document.getElementById('stat-loading');
+
+            if (statOnline && statTotal) {
+                const API_URL = "https://script.google.com/macros/s/AKfycbzS9CSXfayjRdu0V193p6AOMYWgbbufE6agax7VZBbjsHUbRFfPu5nH_41RGMUehA8M/exec";
+                let action = "get";
+                if (!sessionStorage.getItem("dna_counted")) {
+                    action = "add";
+                    sessionStorage.setItem("dna_counted", "true");
+                }
+                fetch(`${API_URL}?action=${action}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        statOnline.textContent = data.online;
+                        statToday.textContent = data.today.toLocaleString('vi-VN');
+                        statWeek.textContent = data.week.toLocaleString('vi-VN');
+                        statMonth.textContent = data.month.toLocaleString('vi-VN');
+                        statTotal.textContent = data.total.toLocaleString('vi-VN');
+                        if (statLoading) statLoading.classList.add('hidden');
+                        statTotal.classList.remove('hidden');
+                    })
+                    .catch(() => {
+                        statOnline.textContent = "-";
+                        statToday.textContent = "-";
+                        statWeek.textContent = "-";
+                        statMonth.textContent = "-";
+                        if (statLoading) statLoading.classList.add('hidden');
+                        statTotal.classList.remove('hidden');
+                        statTotal.textContent = "-";
+                    });
+            }
+        });
+    </script>
+</body>
+</html>
